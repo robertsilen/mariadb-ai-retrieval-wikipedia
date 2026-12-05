@@ -12,6 +12,7 @@ Parsing is Basic (our files are plain Markdown; the default Layout-aware parser 
 MCU and adds nothing here) and chunking Recursive at 350 tokens, the most Cohere models take.
 """
 import argparse, hashlib, json, os, sys, time
+from concurrent.futures import ThreadPoolExecutor
 import requests
 from common import AIRetrieval, DATA, mcu_used
 
@@ -63,6 +64,22 @@ def wait_for_session_slot(limit=5):
         time.sleep(30)
 
 
+# A run that stopped between starting a session and confirming it leaves the session open for an
+# hour. Meanwhile the API calls its files "duplicates" when you send them again, but never ingests
+# them. So cancel such leftovers first and send their files again.
+for sid, sess in state["sessions"].items():
+    if sess.get("status") != "pending":
+        continue
+    sess["status"] = air.upload_session(sid).get("status")
+    if sess["status"] == "pending":
+        air.cancel_upload(sid)
+        sess["status"] = "cancelled"
+        resend = [n for n, f in state["files"].items() if f.get("session") == sid and f["status"] != "uploaded"]
+        for n in resend:
+            state["files"][n] = {"status": "to send again"}
+        print(f"Cancelled the unfinished upload session {sid}; {len(resend)} files will be sent again")
+save()
+
 names = sorted(n for n in os.listdir(args.folder) if n.endswith(".md"))
 todo = [n for n in names if state["files"].get(n, {}).get("status") not in ("uploaded", "duplicate")]
 print(f"{len(names):,} files in {args.folder}, {len(todo):,} still to send")
@@ -88,17 +105,36 @@ for start in range(0, len(todo), args.batch):
         save()
         continue
     state["sessions"][sid] = {"status": "pending"}
+    for u in session["uploads"]:               # saved now, so a crash below can be cleaned up
+        state["files"][u["original_filename"]] = {"status": "in session", "file_id": u["file_id"], "session": sid}
+    save()
+
+    def put(u):
+        """PUT one file to its presigned URL (cloud storage, not the API, so no rate limit).
+        A dropped connection is tried again; a file that still fails is left for the next run."""
+        for attempt in range(4):
+            try:
+                r = requests.request(u.get("upload_method", "PUT"), u["upload_url"],
+                                     data=contents[u["original_filename"]], headers=u["required_headers"],
+                                     timeout=300)
+                if r.status_code in (200, 201, 204) or attempt == 3:
+                    return u, r.status_code, r.text[:200]
+            except requests.RequestException as e:
+                if attempt == 3:
+                    return u, None, str(e)[:200]
+            time.sleep(2 * (attempt + 1))
 
     put_ok = []
-    for u in session["uploads"]:
-        name = u["original_filename"]
-        r = requests.request(u.get("upload_method", "PUT"), u["upload_url"], data=contents[name],
-                             headers=u["required_headers"], timeout=300)
-        if r.status_code in (200, 201, 204):
-            put_ok.append(u["file_id"])
-            state["files"][name] = {"status": "put", "file_id": u["file_id"], "session": sid}
-        else:
-            print(f"  PUT failed for {name}: HTTP {r.status_code} {r.text[:200]}")
+    with ThreadPoolExecutor(max_workers=6) as pool:      # 6 at a time instead of one by one
+        for u, status, text in pool.map(put, session["uploads"]):
+            name = u["original_filename"]
+            if status in (200, 201, 204):
+                put_ok.append(u["file_id"])
+                state["files"][name] = {"status": "put", "file_id": u["file_id"], "session": sid}
+            else:
+                print(f"  PUT failed for {name} (sent again next run): {status} {text}")
+    if not put_ok:
+        continue
 
     result = air.confirm_upload(sid, put_ok)
     by_id = {v.get("file_id"): k for k, v in state["files"].items()}

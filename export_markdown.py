@@ -31,6 +31,14 @@ else:
     out_dir = MARKDOWN
 
 
+def squeeze(text):
+    """Collapse runs of spaces. Many long articles are mostly Markdown tables (family trees)
+    padded with spaces: 85% of 'Nicholas I of Russia' is padding. AI Retrieval throws the
+    padding away when it chunks, but parsing is billed per page before that, so squeezing it
+    out first makes all files 22% smaller and parsing cheaper. The text itself is unchanged."""
+    return "\n".join(re.sub(r"[ \t]{2,}", " ", line).rstrip() for line in text.split("\n"))
+
+
 def slug(title):
     """'Treaty of Nöteborg' → 'Treaty_of_Noteborg': safe in any file system and URL."""
     ascii_title = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode()
@@ -43,7 +51,7 @@ for a in articles:
     text = a["text"].strip()
     if text.startswith("# "):                      # the dataset's text starts with "# Title"
         first, _, text = text.partition("\n")
-    body = f"# {a['title']}\n\nSource: {a['url']}\n\n{text.strip()}\n"
+    body = f"# {a['title']}\n\nSource: {a['url']}\n\n{squeeze(text.strip())}\n"
     with open(os.path.join(out_dir, f"{a['page_id']}-{slug(a['title'])}.md"), "w", encoding="utf-8") as f:
         f.write(body)
     total += len(body)

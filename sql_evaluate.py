@@ -1,7 +1,7 @@
 """Text-to-SQL, step 2: ask the database knowledge base the 14 questions in sql_questions.tsv
 and check its rows against the rows of our own (gold) SQL, run on the same database.
 
-    python sql_evaluate.py           # needs AIR_SQL_KB_ID and SQL_DB_* in .env
+    python sql_evaluate.py           # needs SQL_DB_* in .env (and AIR_SQL_KB_ID if you have several)
 
 A question is right when every column of the gold answer appears among the returned columns,
 with the same values (numbers may differ by 0.5% for rounding; order, column names and extra
@@ -12,7 +12,7 @@ import csv, datetime, decimal, getpass, os, time
 import mariadb
 from common import AIRetrieval, HERE, RESULTS, env, mcu_used, save_json
 
-air = AIRetrieval(kb_id=env("AIR_SQL_KB_ID"))
+air = AIRetrieval(kb_id=env("AIR_SQL_KB_ID"), kb_type="database")
 host = env("SQL_DB_HOST", "127.0.0.1")
 settings = dict(host=host, port=int(env("SQL_DB_PORT", 3310)), user=env("SQL_DB_USER", "wiki"),
                 password=env("SQL_DB_PASSWORD", "wiki"), database=env("SQL_DB_NAME", "wikipedia"))

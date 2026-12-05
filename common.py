@@ -1,4 +1,7 @@
-"""Settings and helpers shared by the scripts. You do not run this file."""
+"""Settings and helpers shared by the scripts.
+
+    python common.py       # lists your knowledge bases and their ids
+"""
 import csv, json, os, time
 import requests
 
@@ -29,14 +32,16 @@ def env(name, default=None):
 # =====================================================================================
 # Two hosts: the control plane (api.skysql.com) knows the knowledge bases, and the data plane
 # of the knowledge base's region does the uploads and the searches. The knowledge base tells
-# us its data plane host (deployed_domain), so you only set the API key and the KB id.
+# us its data plane host (deployed_domain), so you only set the API key. Without AIR_KB_ID the
+# scripts use your only knowledge base of the right type.
 CONTROL_PLANE = env("AIR_CONTROL_PLANE", "https://api.skysql.com")
 
 
 class AIRetrieval:
-    def __init__(self, kb_id=None, api_key=None):
+    def __init__(self, kb_id=None, api_key=None, kb_type="document"):
         self.api_key = api_key or env("AIR_API_KEY")
-        self.kb_id = kb_id or env("AIR_KB_ID")
+        self.kb_type = kb_type
+        self.kb_id = kb_id or (env("AIR_KB_ID") if kb_type == "document" else None)
         if not self.api_key:
             raise SystemExit("Set AIR_API_KEY in .env (MariaDB Cloud portal → your profile → API Keys).")
         self.session = requests.Session()
@@ -81,15 +86,35 @@ class AIRetrieval:
 
     def kb(self, path=""):
         if not self.kb_id:
-            raise SystemExit("Set AIR_KB_ID in .env (the id of the knowledge base, shown in the portal).")
+            self.kb_id = self.find_knowledge_base()
         return f"/knowledge-bases/{self.kb_id}{path}"
+
+    def knowledge_bases(self):
+        r = self.call("GET", self.cp("/knowledge-bases"))
+        return r if isinstance(r, list) else r.get("knowledge_bases") or r.get("items") or []
+
+    def find_knowledge_base(self):
+        """No id in .env: use the only knowledge base of our type, or list them and stop."""
+        kbs = [k for k in self.knowledge_bases() if k.get("type") == self.kb_type]
+        if len(kbs) == 1:
+            return kbs[0]["id"]
+        name = "AIR_KB_ID" if self.kb_type == "document" else "AIR_SQL_KB_ID"
+        if not kbs:
+            raise SystemExit(f"You have no {self.kb_type} knowledge base yet. Create one in the portal "
+                             "(AI Retrieval → Create Knowledge Base).")
+        listing = "\n".join(f"  {k['id']}  {k.get('name')}" for k in kbs)
+        raise SystemExit(f"You have {len(kbs)} {self.kb_type} knowledge bases. Put the id of the one "
+                         f"to use in .env as {name}=\n{listing}")
 
     # --- control plane ---
     def knowledge_base(self):
         return self.call("GET", self.cp(self.kb()))
 
     def usage(self):
-        return self.call("GET", self.cp(self.kb("/usage")))
+        """MCU usage. The OpenAPI spec lists GET .../usage, but in December 2026 it answered 404
+        for a document knowledge base, so this returns {} then: read the portal's banner instead."""
+        r = self.request("GET", self.cp(self.kb("/usage")))
+        return r.json() if r.status_code == 200 else {}
 
     def options(self):
         return self.call("GET", self.cp("/options"))
@@ -120,6 +145,10 @@ class AIRetrieval:
     def upload_session(self, session_id):
         return self.call("GET", self.dp(self.kb(f"/upload-sessions/{session_id}")))
 
+    def cancel_upload(self, session_id):
+        """Cancel an unconfirmed session; deletes only the files sent to it, nothing ingested."""
+        return self.call("DELETE", self.dp(self.kb(f"/upload-sessions/{session_id}")))
+
     def retrieve_chunks(self, query, top_k=50, method="hybrid", rerank=None, min_similarity=0.0):
         body = {"query": query, "top_k": top_k, "retrieval_method": method,
                 "min_similarity": min_similarity}
@@ -143,7 +172,7 @@ def mcu_used(usage):
     for key in ("used", "mcu_used", "consumed"):
         if key in org:
             return org[key]
-    return None
+    return "n/a (see the portal's Monthly free tier banner)"
 
 
 # =====================================================================================
@@ -220,3 +249,8 @@ def save_json(name, obj):
 def median(xs):
     xs = sorted(xs)
     return xs[len(xs) // 2] if xs else None
+
+
+if __name__ == "__main__":
+    for k in AIRetrieval().knowledge_bases():
+        print(f"{k['id']}  {k.get('type'):8}  {k.get('status'):10}  {k.get('region')}  {k.get('name')}")

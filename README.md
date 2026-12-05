@@ -1,4 +1,4 @@
-# MariaDB Cloud AI Retrieval on Wikipedia
+# MariaDB Cloud AI Retrieval with Wikipedia articles
 
 A hands-on test of **[MariaDB Cloud AI Retrieval](https://mariadb.com/resources/blog/mariadb-cloud-ai-retrieval-managed-rag-over-documents-and-databases/)**, the managed RAG service in MariaDB Cloud (Public Preview, late 2026). It does two things:
 
@@ -16,9 +16,9 @@ We test both on the same data as the "Wikipedia RAG" challenge at Junction 2026:
 
 | Part | State |
 |---|---|
-| Scripts for upload, scoring, answers and Text-to-SQL | Done. Tested against a local mock of the API, not yet against MariaDB Cloud |
+| Scripts for upload, scoring, answers and Text-to-SQL | Done, and used against MariaDB Cloud |
 | MariaDB Vector baseline | **Done**: results below |
-| AI Retrieval run on MariaDB Cloud | **Not run yet**: needs a MariaDB Cloud account |
+| AI Retrieval on MariaDB Cloud | **Running**: all 5,254 articles uploaded and ingested (20,903 chunks); scores are being checked and come here next |
 | Text-to-SQL run | **Not run yet** |
 
 ## Key findings so far
@@ -101,27 +101,49 @@ The first command writes 5,254 files to `data/markdown/`, named `<page_id>-<titl
 
 ### 4. Create the document knowledge base
 
-In the [MariaDB Cloud portal](https://app.skysql.com):
+Everything here happens in the [MariaDB Cloud portal](https://app.skysql.com). It takes about 15 minutes, most of it waiting.
 
-1. Go to **AI Retrieval** → **Create Knowledge Base**.
-2. Choose these settings:
-   - **Type:** Document Knowledge Base
-   - **Cloud:** AWS
-   - **Region:** Frankfurt (`eu-central-1`) or London (`eu-west-2`)
-   - **Vector store:** Auto-provision new service
-   - **Embedding model:** Cohere Embed 3 Multilingual. It can't be changed later, and it is the one that can match Finnish and Swedish questions to English text.
-   - **Generation model:** Claude Sonnet 5
-   - **Reranker:** on
-3. Wait until the status is **Ready**. It takes a few minutes.
-4. Make an API key: open your profile → **API Keys**, or the knowledge base's **Connect** dialog.
-5. Put the key and the knowledge base id in `.env`:
+**4.1 A database for the vectors.** A knowledge base keeps its chunks and vectors in a MariaDB Cloud database of yours: MariaDB 11.8 or newer, in the same region as the knowledge base. On the **Dashboard**, click **Create New Service** and choose a **Serverless** service on AWS in `us-east-1`. Wait until it says *Healthy*.
+
+![The MariaDB Cloud Dashboard with one Serverless service in us-east-1. Create New Service and AI Retrieval in the left menu are marked.](images/mariadb-cloud-services.png)
+
+You can skip this step and pick *Auto-provision new service* in the form below instead. We made our own so we could see what the knowledge base puts in it.
+
+**4.2 Open AI Retrieval.** Click **AI Retrieval** in the left menu (under *AI & Automation*), then **Create Knowledge Base**.
+
+**4.3 Fill in the form.**
+
+![The Create Knowledge Base form: Document Knowledge Base, AWS, Northern Virginia (us-east-1), Use existing service](images/mariadb-cloud-create-knowledge-base.png)
+
+| Setting | Choose |
+|---|---|
+| Type | **Document Knowledge Base** |
+| Name, description | Anything. We used *Wikipedia S en (multilingual)*. |
+| Cloud Provider & Region | **AWS**, **Northern Virginia (us-east-1)**. Document knowledge bases also run in London (`eu-west-2`), Frankfurt (`eu-central-1`) and Singapore (`ap-southeast-1`); the database from 4.1 must be in the same one. |
+| Vector Store Configuration | **Use existing service** → the service from 4.1 |
+| Embedding model (scroll down) | **Cohere Embed 3 Multilingual.** **Not the default:** the form preselects Cohere Embed 3 English. It can't be changed later, and only Multilingual can match the Finnish and Swedish questions to English text. |
+| Generation model | Claude Sonnet 5 |
+| Reranker | On |
+
+Click **Create Knowledge Base**. The price shown next to the button is $0.125 per MCU; the free tier covers the first 100 MCU a month (see [Cost](#cost)).
+
+**4.4 Wait for Ready.** The new knowledge base appears as a card on the AI Retrieval page. After a few minutes its status turns **Ready**.
+
+![The Knowledge Bases page with the card for Wikipedia S en (multilingual): Ready, 2,300 documents, 11,117 chunks, vector store my-service-8ira. The Create Knowledge Base button is marked.](images/mariadb-cloud-knowledge-bases.png)
+
+The card counts documents and chunks as they are ingested; this screenshot was taken halfway through the upload in step 7. **Test** lets you try questions in the portal, without code.
+
+**4.5 Make an API key.** Click your name in the top right, then **API Keys** → **Create New** (or go straight to https://app.skysql.com/user-profile/api-keys). Copy the key: it is shown only once.
+
+![The API Keys section of the MariaDB Cloud profile page, with the Create New button](images/mariadb-cloud-api-keys.png)
+
+**4.6 Put the key in `.env`:**
 
 ```
 AIR_API_KEY=...
-AIR_KB_ID=...
 ```
 
-The scripts find the regional endpoint themselves (`deployed_domain`).
+That is all the scripts need. They find the knowledge base and its regional endpoint (`deployed_domain`) through the API. If you have more than one document knowledge base, run `python common.py` to list them with their ids, and add the one to use as `AIR_KB_ID=...`.
 
 ### 5. Upload the pilot and watch the cost
 
@@ -180,7 +202,7 @@ This writes `results/comparison.md`, with all the runs in one table.
 
 ### 11. Text-to-SQL
 
-1. Create a MariaDB Cloud service (Serverless is fine) and put its connection details in `.env` as `SQL_DB_HOST`, `SQL_DB_PORT`, `SQL_DB_USER` and `SQL_DB_PASSWORD`. Then load the tables:
+1. Use the service from step 4.1, or create another one the same way, and put its connection details in `.env` as `SQL_DB_HOST`, `SQL_DB_PORT`, `SQL_DB_USER` and `SQL_DB_PASSWORD`. Then load the tables:
 
    ```bash
    python sql_load.py
@@ -190,7 +212,7 @@ This writes `results/comparison.md`, with all the runs in one table.
 
 2. In the portal, go to **AI Retrieval** → **Create Knowledge Base** → **Database Knowledge Base**. Pick the service, then **Fetch schemas** → `wikipedia`, keep all tables, and create it. If the service has an IP allowlist, add the AI Retrieval IP address (see [Access and Security](https://mariadb.com/docs/mariadb-cloud/cloud-ai/ai-retrieval/access-and-security)).
 
-3. Put the knowledge base id in `.env` as `AIR_SQL_KB_ID`, then run:
+3. Wait for **Ready**, then run (the script finds the database knowledge base itself; with more than one, set `AIR_SQL_KB_ID` in `.env`):
 
    ```bash
    python sql_evaluate.py
@@ -251,7 +273,7 @@ Not run yet. After step 11, the results come from `results/text-to-sql.md`.
   - 5 documents ingested at a time
   - 100 files per upload session
   - 50 MB per file
-- Usage is easy to follow: `GET /ai/v1/knowledge-bases/{id}/usage` shows the organization's MCU used and its limit, and the portal shows a banner.
+- The OpenAPI spec lists `GET /ai/v1/knowledge-bases/{id}/usage` for MCU used and the limit, but in December 2026 it answered 404. The portal's **Monthly free tier** banner on the Billing page is the only place to see it.
 - A document knowledge base runs on AWS only (4 regions). A database knowledge base runs in every region.
 
 **While running:** comes here after the run: steps, time taken, what broke, MCU actually used.

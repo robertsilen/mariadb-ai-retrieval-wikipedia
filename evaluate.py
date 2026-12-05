@@ -30,6 +30,18 @@ args = parser.parse_args()
 
 air = AIRetrieval()
 kb = air.knowledge_base()
+# The knowledge base's own document_count and total_chunks stayed at 0 in the preview, so count
+# the documents and their chunks from the documents list instead.
+docs, offset = [], 0
+while True:
+    page = air.documents(limit=100, offset=offset)
+    docs += page.get("documents", [])
+    offset += len(page.get("documents", []))
+    if not page.get("documents") or offset >= page.get("total", 0):
+        break
+kb["document_count"] = len(docs)
+kb["total_chunks"] = sum(d.get("chunks_created") or 0 for d in docs)
+kb["total_pages"] = sum(d.get("page_count") or 0 for d in docs)
 questions = load_questions()
 titles = {r["page_id"]: r["title"] for r in
           pq.read_table(os.path.join(DATA, "articles-en.parquet"), columns=["page_id", "title"]).to_pylist()}
@@ -60,7 +72,7 @@ for name in args.runs.split(","):
 usage_after = air.usage()
 save_json(f"{args.label}.json", {
     "knowledge_base": {k: kb.get(k) for k in ("name", "region", "configuration", "reranker_enabled",
-                                               "document_count", "total_chunks")},
+                                               "document_count", "total_chunks", "total_pages")},
     "top_k": args.top_k, "summary": runs, "questions": per_question,
     "mcu_used_before": mcu_used(usage_before), "mcu_used_after": mcu_used(usage_after)})
 
