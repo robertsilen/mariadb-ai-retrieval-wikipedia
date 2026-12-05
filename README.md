@@ -13,6 +13,7 @@ The articles are **dataset S** from [MariaDB/mariadb-wikipedia-datasets](https:/
 
 - **Easy to set up.** A knowledge base takes a few clicks in the portal. Uploading all 5,254 articles through the API took about 20 minutes, and they could be searched as soon as they were in.
 - **Good answers with sources.** 8 of 10 generated answers were right, each with numbered sources. When it couldn't find the answer, it said so instead of making one up. [Examples below.](#example-questions-and-answers)
+- **English by default, Multilingual through the API.** The portal makes knowledge bases with an English-only embedding model, Cohere Embed 3 English. Most of our test questions are in Finnish or Swedish, so we made ours with Cohere Embed 3 Multilingual instead, through the API (step 5).
 - **Best with English.** For English questions it finds the right article as often as our own MariaDB search: 80% in the top 5. For Finnish and Swedish questions it does worse: 31% and 70%, where MariaDB Vector gets 77% and 90%. The documents themselves must be in English.
 - **Turn off the reranker for data like this.** It is on by default, made the results worse here, and adds about 3 seconds per question.
 - **It fits the free tier.** The whole test cost 69 MCU of the 100 a month that are free, just what the published rates predict.
@@ -37,7 +38,7 @@ A question --> search the vector store: semantic, full text or hybrid
   - A **database knowledge base** points at tables you already have, and turns questions into SQL (Text-to-SQL). It is prepared here but not tested yet: see [Text-to-SQL](#text-to-sql-not-tested-yet).
 - **Searching:** *semantic* search compares the meaning of the question with the meaning of each chunk, so it finds them even in other words or another language. *Full text* matches the words themselves. *Hybrid* does both and merges the two lists. A *reranker* can then sort the best chunks again with a second model.
 - **Answering:** the best chunks go to an LLM (Claude Sonnet 5 by default), which writes the answer and cites the chunks it used.
-- **Your choices:** when you create a knowledge base, the region, the vector store, the embedding model (fixed for good), the LLM and whether the reranker is on. When you upload, the parser and how to cut the chunks.
+- **Your choices:** when you create a knowledge base, the region, the vector store, the embedding model (fixed for good; the portal uses Cohere Embed 3 English, and the API lets you pick another), the LLM and whether the reranker is on. When you upload, the parser and how to cut the chunks.
 - **Two ways in:** the portal, to create, look and test, and a REST API with an API key. The API has one address for managing knowledge bases (`api.skysql.com`) and a regional one for each knowledge base, for uploading and asking.
 - **Cost** is counted in MCU (MariaDB Compute Units): parsing by the page, embedding by the token, reranking and answers by the question. During the preview, 100 MCU a month are free, and then it stops until next month.
 
@@ -93,7 +94,7 @@ Everything in this step happens in the [MariaDB Cloud portal](https://app.skysql
 | Name, description | Anything | We used *Wikipedia S en (multilingual)* |
 | Cloud Provider & Region | **AWS**, **Northern Virginia (us-east-1)** | Where it runs. Document knowledge bases also run in London, Frankfurt and Singapore. |
 | Vector Store Configuration | **Auto-provision new service** | Makes a MariaDB Cloud database in the same region, to store the chunks and vectors. If you already have one there (MariaDB 11.8 or newer), you can pick *Use existing service* instead. |
-| Embedding model (scroll down) | **Cohere Embed 3 Multilingual** | Turns text into vectors. **Not the default:** the form preselects Cohere Embed 3 English. It can't be changed later, and only Multilingual lets Finnish and Swedish questions find English text. The region also offers Cohere Embed 4 and Gemini Embedding 2, which we didn't test. |
+| Embedding model | Cohere Embed 3 English, set for you | Turns text into vectors. Fine for English questions. For questions in other languages you need a multilingual model; we switch to one through the API in step 5. |
 | Generation model | **Claude Sonnet 5** | Writes the answers. Claude Opus 5, Claude Fable 5.1 and Gemini 3.8 Flash are also offered. |
 | Reranker | **On** (the default) | Sorts the best chunks again. Each question can still turn it off, and our scripts test both. |
 
@@ -103,7 +104,7 @@ Click **Create Knowledge Base**. The price next to the button is $0.125 per MCU,
 
 ![The new knowledge base Wikipedia Test while it is being provisioned: vector store my-service-hofd, LLM Claude Sonnet 5, reranker enabled, 0 documents. The embedding model, Cohere Embed 3 English, is marked.](images/mariadb-cloud-knowledge-base-provisioning.png)
 
-Check the **Configuration** box. This screenshot shows the trap from 3.3: the embedding model is *Cohere Embed 3 English*, the default. Yours should say Multilingual. If it doesn't, delete the knowledge base and make a new one, because the embedding can't be changed. The page also has **Upload Documents**, the portal's own upload (5 files at a time), and **Add Datasource**, to sync from an S3 or Google Cloud Storage bucket. We upload through the API instead, in step 5.
+Look at the **Configuration** box: the embedding model is **Cohere Embed 3 English**, the default. That works well when both the documents and the questions are in English. Our test also asks in Finnish and Swedish, so in step 5 we make a second knowledge base with a multilingual model, through the API, on the same vector store. The page also has **Upload Documents**, the portal's own upload (5 files at a time), and **Add Datasource**, to sync from an S3 or Google Cloud Storage bucket. We upload through the API instead, in step 6.
 
 The vector store is an ordinary MariaDB Cloud database, so it also shows up on the **Dashboard**. Here is ours:
 
@@ -123,7 +124,39 @@ AIR_API_KEY=...
 
 That is all the scripts need: they find the knowledge base and its regional address through the API. `python common.py` lists your knowledge bases. If you have more than one, put the id of the one to use in `.env` as `AIR_KB_ID=...`.
 
-### 5. Upload the articles
+### 5. Switch to a multilingual embedding model
+
+The portal gave the knowledge base Cohere Embed 3 English, and the embedding model can't be changed afterwards. Through the API you can choose another model when you create a knowledge base. This is how we got **Cohere Embed 3 Multilingual**, which lets Finnish and Swedish questions find English text. (If all your questions are in English, you can skip this step.)
+
+```bash
+python create_kb.py --models     # the embedding models in your region
+python create_kb.py --dry-run    # show the request, send nothing
+python create_kb.py              # make the multilingual knowledge base
+```
+
+In `us-east-1` there are four models: Cohere Embed 3 English (the default), Cohere Embed 3 Multilingual, Cohere Embed 4 and Gemini Embedding 2. We used Cohere Embed 3 Multilingual and didn't try the last two.
+
+`create_kb.py` copies the region, the LLM, the reranker setting and the vector store from the knowledge base you made in the portal, so no second database is made. It sends this request to `POST https://api.skysql.com/ai/v1/knowledge-bases`:
+
+```json
+{
+  "name": "Wikipedia S en (multilingual)",
+  "type": "document",
+  "cloud_provider": "aws",
+  "region": "us-east-1",
+  "configuration": {
+    "embedding_provider": "bedrock",
+    "embedding_model": "bedrock/cohere.embed-multilingual-v3",
+    "llm_model": "anthropic.claude-sonnet-5"
+  },
+  "reranker_enabled": true,
+  "vector_store_service_id": "<the vector store of your portal knowledge base>"
+}
+```
+
+It waits until the new knowledge base is Ready and puts its id in `.env` as `AIR_KB_ID`, so the other scripts use it. Then delete the English knowledge base in the portal.
+
+### 6. Upload the articles
 
 ```bash
 python upload.py data/markdown-pilot-300     # optional: a small first batch
@@ -139,7 +172,7 @@ The API doesn't report MCU. The real figure is **MCU this month** on the knowled
 
 ![The Knowledge Bases page with the card for Wikipedia S en (multilingual): Ready, 5,254 documents, 20,903 chunks, 68.75 MCU this month, vector store my-service-8ira. The MCU figure and the Test button are marked.](images/mariadb-cloud-knowledge-bases.png)
 
-### 6. Ask a question
+### 7. Ask a question
 
 **In the portal:** click **Test** on the card (marked in the screenshot above), and type a question.
 
@@ -245,7 +278,7 @@ All 10: [results/answers.md](results/answers.md).
 
 ## How well does it work?
 
-**The test.** 33 questions about Finnish history: 10 in English, 10 in Swedish and 13 in Finnish. They come from the [MariaDB Vector demo](https://github.com/MariaDB/mariadb-vector-wikipedia-rag), and each has one Wikipedia article that answers it. For each question we ask AI Retrieval for the 50 best chunks, see which articles they come from, and check whether the right article is among the first 5. The Swedish and Finnish questions test whether it finds English text from another language.
+**The test.** 33 questions about Finnish history: 10 in English, 10 in Swedish and 13 in Finnish. They come from the [MariaDB Vector demo](https://github.com/MariaDB/mariadb-vector-wikipedia-rag), and each has one Wikipedia article that answers it. For each question we ask AI Retrieval for the 50 best chunks, see which articles they come from, and check whether the right article is among the first 5. The Swedish and Finnish questions test whether it finds English text from another language. Our knowledge base uses **Cohere Embed 3 Multilingual**, set through the API (step 5), not the portal's English default. We didn't test the English model: for the Finnish and Swedish questions it would most likely do worse.
 
 **The comparison.** The same questions on our own MariaDB 12.2, with MariaDB Vector: the same English articles, one vector per article. The vectors are the ready-made bge-m3 vectors of dataset S.
 
@@ -329,7 +362,7 @@ The test: the article list and category tree of dataset S (29,460 articles in Fi
 
 ## Clean up
 
-Delete the knowledge base in the portal, and then the vector store database on the **Dashboard**. Deleting a knowledge base does not delete the chunks in its vector store.
+Delete the knowledge bases in the portal, and then the vector store database on the **Dashboard**. Deleting a knowledge base does not delete the chunks in its vector store.
 
 ## Notes for developers
 
@@ -347,7 +380,7 @@ Things worth knowing if you build on AI Retrieval, as of December 2026. Also mea
 
 **While running**
 
-- **The English embedding is the default.** We first made a knowledge base with Cohere Embed 3 English without noticing, and had to make a new one.
+- **The portal's embedding model is English.** Knowledge bases made in the portal get Cohere Embed 3 English. Other models (Cohere Embed 3 Multilingual, Cohere Embed 4, Gemini Embedding 2 in `us-east-1`) can be chosen through the API, and `GET /ai/v1/providers/config?cloud=aws&region=...` lists them. The model can't be changed afterwards, so we made a new knowledge base through the API, on the same vector store.
 - **MCU only in the portal, and late.** The API has no MCU figure: `GET .../usage` (in the OpenAPI spec) answered 404, and `GET .../quotas/usage` has no MCU. The **Monthly free tier** banner still showed 0 MCU right after the pilot. To know the cost in advance, multiply pages and tokens by the rates yourself; for us that came out right.
 - **The API's counters stay at 0.** The knowledge base's `document_count` and `total_chunks` stayed 0 through the API, while the portal card showed the real numbers. The scripts count from the documents list instead.
 - **A page is about 2,250 bytes of text.** The docs don't say how a Markdown "page" is counted. Many long articles were mostly table padding: 85% of *Nicholas I of Russia* was spaces. So `export_markdown.py` squeezes runs of spaces first, which made the files 22% smaller and parsing cheaper.
@@ -362,6 +395,7 @@ Things worth knowing if you build on AI Retrieval, as of December 2026. Also mea
 |---|---|
 | `get_data.py` | Downloads dataset S and checks the checksums |
 | `export_markdown.py` | Writes one Markdown file per English article, optionally a pilot subset |
+| `create_kb.py` | Makes a knowledge base with a multilingual embedding model, through the API |
 | `upload.py` | Uploads files to the document knowledge base, 100 at a time; can be run again safely |
 | `status.py` | Shows how ingestion is going, and estimates the cost |
 | `answers.py` | 10 generated answers with their sources |

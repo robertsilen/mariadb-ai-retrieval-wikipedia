@@ -1,4 +1,4 @@
-"""Step 5: see how ingestion is going, and roughly what it costs.
+"""Step 6: see how ingestion is going, and roughly what it costs.
 
 The API does not report MCU (December 2026), so this estimates it from the published rates:
 Basic parsing at 6 MCU per 1,000 pages, and embedding at 1.33 MCU per million tokens (about

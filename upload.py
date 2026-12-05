@@ -1,4 +1,4 @@
-"""Step 5: upload the Markdown files to your document knowledge base, 100 files at a time.
+"""Step 6: upload the Markdown files to your document knowledge base, 100 files at a time.
 
     python upload.py data/markdown-pilot-300     # the pilot first
     python upload.py data/markdown               # then everything (files already sent are skipped)
