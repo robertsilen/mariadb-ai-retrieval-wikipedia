@@ -5,7 +5,7 @@ A hands-on test of **[MariaDB Cloud AI Retrieval](https://mariadb.com/resources/
 - **Document knowledge base:** you upload files, it parses, chunks, embeds and reranks them, and answers questions through a REST API.
 - **Database knowledge base:** you point it at tables in MariaDB, and it turns questions into SQL (Text-to-SQL).
 
-We test both on the same data as the "Wikipedia RAG" challenge at Junction 2026: **dataset S** from [MariaDB/mariadb-wikipedia-datasets](https://github.com/MariaDB/mariadb-wikipedia-datasets), the Wikipedia articles about the history of Finland. AI Retrieval is scored with 33 test questions and compared with a plain MariaDB Vector setup on the same articles.
+This tutorial tests a Wikipedia dataset originally prepared for the hackathon Junction 2026: **dataset S** from [MariaDB/mariadb-wikipedia-datasets](https://github.com/MariaDB/mariadb-wikipedia-datasets), the Wikipedia articles about the history of Finland. AI Retrieval is scored with 33 test questions and compared with a plain MariaDB Vector setup on the same articles.
 
 - AI Retrieval documentation: https://mariadb.com/docs/mariadb-cloud/cloud-ai/ai-retrieval
 - MariaDB Cloud API reference (OpenAPI; covers the upload API as well): https://apidocs.skysql.com
@@ -25,7 +25,7 @@ We test both on the same data as the "Wikipedia RAG" challenge at Junction 2026:
 
 **From the docs and the API, before running anything:**
 
-- **English only.** "Documents must be in English." Dataset S has 19,285 Finnish, 4,921 Swedish and 5,254 English articles, so only the 5,254 English ones can go in. Junction's teams worked mostly in Finnish, so that already limits it for them.
+- **English only.** "Documents must be in English." Dataset S has 19,285 Finnish, 4,921 Swedish and 5,254 English articles, so only the 5,254 English ones can go in. For Finnish or Swedish content, that rules it out.
 - **The free tier is a hard stop.** Each organization gets 100 MCU a month for AI Retrieval, and during the preview it can't go over. Once it is used up, uploads and queries fail until the next month.
 - **The default parser is the expensive one.** Layout-aware parsing costs 48 MCU per 1,000 pages, Basic costs 6. For Markdown and text files, Basic is enough.
 - **Bulk upload is possible, but not where you'd look.** The portal uploads 5 files at a time. The REST API takes 100 files per upload session (presigned URLs, then a confirm call). That API is in the OpenAPI spec at apidocs.skysql.com, but not in the user docs.

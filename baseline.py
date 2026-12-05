@@ -1,6 +1,6 @@
 """The yardstick: the same 33 questions on the same 5,254 English articles, searched by your own
 MariaDB with MariaDB Vector (the ready-made bge-m3 vectors of dataset S, one per article) and
-FULLTEXT, the way the Junction 2026 teams did it.
+FULLTEXT.
 
     docker compose up -d                 # a MariaDB on port 3310, or set BASELINE_DB_* in .env
     ollama pull bge-m3                   # the embedding model of the stored vectors
