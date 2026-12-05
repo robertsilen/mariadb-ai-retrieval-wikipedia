@@ -2,7 +2,7 @@
 
 A step-by-step tutorial for **[MariaDB Cloud AI Retrieval](https://mariadb.com/resources/blog/mariadb-cloud-ai-retrieval-managed-rag-over-documents-and-databases/)**, the managed RAG service in MariaDB Cloud (Public Preview, December 2026), tried on 5,254 Wikipedia articles. You upload the articles and ask questions. You get back the passages that answer them, or a written answer with sources. We also measure how often it finds the right article, and compare it with a search built by hand with MariaDB Vector.
 
-The articles are **dataset S** from [MariaDB/mariadb-wikipedia-datasets](https://github.com/MariaDB/mariadb-wikipedia-datasets), about the history of Finland. The dataset was originally prepared for the hackathon Junction 2026.
+The articles are **dataset S** from [MariaDB/mariadb-wikipedia-datasets](https://github.com/MariaDB/mariadb-wikipedia-datasets), about the history of Finland. The dataset was originally prepared for Europe's largest hackathon, Junction 2026, which took place in Espoo, Finland.
 
 - AI Retrieval documentation: https://mariadb.com/docs/mariadb-cloud/cloud-ai/ai-retrieval
 - MariaDB Cloud API reference (OpenAPI): https://apidocs.skysql.com
@@ -11,10 +11,10 @@ The articles are **dataset S** from [MariaDB/mariadb-wikipedia-datasets](https:/
 
 ## In short
 
-- **Easy to set up.** A knowledge base takes a few clicks in the portal. Uploading all 5,254 articles through the API took about 20 minutes, and they could be searched as soon as they were in.
+- **Easy to set up.** A knowledge base takes a few clicks in the portal. Uploading all 5,254 Wikipedia articles through the API took about 20 minutes, and they could be searched as soon as they were in.
 - **Good answers with sources.** 8 of 10 generated answers were right, each with numbered sources. When it couldn't find the answer, it said so instead of making one up. [Examples below.](#example-questions-and-answers)
 - **English by default, Multilingual through the API.** The portal makes knowledge bases with an English-only embedding model, Cohere Embed 3 English. Most of our test questions are in Finnish or Swedish, so we made ours with Cohere Embed 3 Multilingual instead, through the API (step 5).
-- **Best with English.** For English questions it finds the right article as often as our own MariaDB search: 80% in the top 5. For Finnish and Swedish questions it does worse: 31% and 70%, where MariaDB Vector gets 77% and 90%. The documents themselves must be in English.
+- **Best with English.** For English questions it finds the right article as often as our own MariaDB search: 80% in the top 5. For Finnish and Swedish questions it does worse: 31% and 70%, where MariaDB Vector gets 77% and 90%. The documents themselves must be in English, whatever the embedding model; the docs say so without giving a reason.
 - **Turn off the reranker for data like this.** It is on by default, made the results worse here, and adds about 3 seconds per question.
 - **It fits the free tier.** The whole test cost 69 MCU of the 100 a month that are free, just what the published rates predict.
 
