@@ -1,6 +1,6 @@
 """Settings and helpers shared by the scripts.
 
-    python common.py       # lists your knowledge bases and their ids
+    python common.py       # lists your knowledge bases with their ids and endpoints
 """
 import csv, json, os, time
 import requests
@@ -172,7 +172,7 @@ def mcu_used(usage):
     for key in ("used", "mcu_used", "consumed"):
         if key in org:
             return org[key]
-    return "n/a (see the portal's Monthly free tier banner)"
+    return "n/a (the API doesn't report it; see MCU this month on the knowledge base card in the portal)"
 
 
 # =====================================================================================
@@ -253,4 +253,6 @@ def median(xs):
 
 if __name__ == "__main__":
     for k in AIRetrieval().knowledge_bases():
-        print(f"{k['id']}  {k.get('type'):8}  {k.get('status'):10}  {k.get('region')}  {k.get('name')}")
+        print(f"{k.get('name')}: {k.get('type')} knowledge base, {k.get('status')}, {k.get('region')}")
+        print(f"  KB={k['id']}")
+        print(f"  ENDPOINT={k.get('deployed_domain')}")

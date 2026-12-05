@@ -1,4 +1,4 @@
-"""Step 7: let AI Retrieval write answers with sources, for 10 of the test questions.
+"""Step 6: let AI Retrieval write answers with sources, for 10 of the test questions.
 
     python answers.py
     python answers.py --llm-model <model>     # another generation model for this run

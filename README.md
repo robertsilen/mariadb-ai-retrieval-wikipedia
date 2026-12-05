@@ -1,77 +1,54 @@
 # MariaDB Cloud AI Retrieval with Wikipedia articles
 
-A hands-on test of **[MariaDB Cloud AI Retrieval](https://mariadb.com/resources/blog/mariadb-cloud-ai-retrieval-managed-rag-over-documents-and-databases/)**, the managed RAG service in MariaDB Cloud (Public Preview, late 2026). It does two things:
+A step-by-step tutorial for **[MariaDB Cloud AI Retrieval](https://mariadb.com/resources/blog/mariadb-cloud-ai-retrieval-managed-rag-over-documents-and-databases/)**, the managed RAG service in MariaDB Cloud (Public Preview, December 2026), tried on 5,254 Wikipedia articles. You upload the articles and ask questions. You get back the passages that answer them, or a written answer with sources. We also measure how often it finds the right article, and compare it with a search built by hand with MariaDB Vector.
 
-- **Document knowledge base:** you upload files, it parses, chunks, embeds and reranks them, and answers questions through a REST API.
-- **Database knowledge base:** you point it at tables in MariaDB, and it turns questions into SQL (Text-to-SQL).
-
-This tutorial tests a Wikipedia dataset originally prepared for the hackathon Junction 2026: **dataset S** from [MariaDB/mariadb-wikipedia-datasets](https://github.com/MariaDB/mariadb-wikipedia-datasets), the Wikipedia articles about the history of Finland. AI Retrieval is scored with 33 test questions and compared with a plain MariaDB Vector setup on the same articles.
+The articles are **dataset S** from [MariaDB/mariadb-wikipedia-datasets](https://github.com/MariaDB/mariadb-wikipedia-datasets), about the history of Finland. The dataset was originally prepared for the hackathon Junction 2026.
 
 - AI Retrieval documentation: https://mariadb.com/docs/mariadb-cloud/cloud-ai/ai-retrieval
-- MariaDB Cloud API reference (OpenAPI; covers the upload API as well): https://apidocs.skysql.com
+- MariaDB Cloud API reference (OpenAPI): https://apidocs.skysql.com
 - Dataset S: https://github.com/MariaDB/mariadb-wikipedia-datasets (release [s-2026-10](https://github.com/MariaDB/mariadb-wikipedia-datasets/releases/tag/s-2026-10))
-- The MariaDB Vector demo this builds on: https://github.com/MariaDB/mariadb-vector-wikipedia-rag
+- The MariaDB Vector demo the test questions come from: https://github.com/MariaDB/mariadb-vector-wikipedia-rag
 
-## Status
+## In short
 
-| Part | State |
-|---|---|
-| Scripts for upload, scoring, answers and Text-to-SQL | Done, and used against MariaDB Cloud |
-| MariaDB Vector baseline | **Done**: results below |
-| AI Retrieval on MariaDB Cloud | **Running**: all 5,254 articles uploaded and ingested (20,903 chunks); scores are being checked and come here next |
-| Text-to-SQL run | **Not run yet** |
+- **Easy to set up.** A knowledge base takes a few clicks in the portal. Uploading all 5,254 articles through the API took about 20 minutes, and they could be searched as soon as they were in.
+- **Good answers with sources.** 8 of 10 generated answers were right, each with numbered sources. When it couldn't find the answer, it said so instead of making one up. [Examples below.](#example-questions-and-answers)
+- **Best with English.** For English questions it finds the right article as often as our own MariaDB search: 80% in the top 5. For Finnish and Swedish questions it does worse: 31% and 70%, where MariaDB Vector gets 77% and 90%. The documents themselves must be in English.
+- **Turn off the reranker for data like this.** It is on by default, made the results worse here, and adds about 3 seconds per question.
+- **It fits the free tier.** The whole test cost 69 MCU of the 100 a month that are free, just what the published rates predict.
 
-## Key findings so far
+## How AI Retrieval works
 
-**From the docs and the API, before running anything:**
+RAG (retrieval-augmented generation) means: find the passages that answer a question, then let an LLM write the answer from them. AI Retrieval does both as a service:
 
-- **English only.** "Documents must be in English." Dataset S has 19,285 Finnish, 4,921 Swedish and 5,254 English articles, so only the 5,254 English ones can go in. For Finnish or Swedish content, that rules it out.
-- **The free tier is a hard stop.** Each organization gets 100 MCU a month for AI Retrieval, and during the preview it can't go over. Once it is used up, uploads and queries fail until the next month.
-- **The default parser is the expensive one.** Layout-aware parsing costs 48 MCU per 1,000 pages, Basic costs 6. For Markdown and text files, Basic is enough.
-- **Bulk upload is possible, but not where you'd look.** The portal uploads 5 files at a time. The REST API takes 100 files per upload session (presigned URLs, then a confirm call). That API is in the OpenAPI spec at apidocs.skysql.com, but not in the user docs.
-- **A retrieval call can quietly return fewer results.** `min_similarity` defaults to 0.5, so a query can return fewer than `top_k` chunks. This test sets it to 0.
-- **The embedding model is fixed** when you create the knowledge base. Chunks are at most 350 tokens with the Cohere models.
+```
+Your files --> knowledge base: parse, cut into chunks, embed --> vector store
+                                                                 (tables in your own
+                                                                  MariaDB Cloud database)
 
-**Baseline (MariaDB 12.2, one bge-m3 vector per article, on the same English articles):**
+A question --> search the vector store: semantic, full text or hybrid
+           --> rerank the best chunks (optional)
+           --> either: the best chunks                         (retrieve-chunks)
+               or:     an answer with sources, by an LLM       (retrieve-chunks-and-generate)
+```
 
-- MariaDB Vector finds the right article in the top 5 for **76%** of the questions, and in the top 10 for **88%**.
-- MariaDB FULLTEXT alone gets 27% in the top 5: most of the questions are in Finnish or Swedish, and the text is English.
+- **Knowledge base:** what you create and ask. There are two kinds:
+  - A **document knowledge base** takes files. It parses them into text, cuts the text into chunks (here up to 350 tokens each), and turns each chunk into a vector with an embedding model. Chunks and vectors are stored in tables in a MariaDB Cloud database of yours, the *vector store*. This tutorial is about this kind.
+  - A **database knowledge base** points at tables you already have, and turns questions into SQL (Text-to-SQL). It is prepared here but not tested yet: see [Text-to-SQL](#text-to-sql-not-tested-yet).
+- **Searching:** *semantic* search compares the meaning of the question with the meaning of each chunk, so it finds them even in other words or another language. *Full text* matches the words themselves. *Hybrid* does both and merges the two lists. A *reranker* can then sort the best chunks again with a second model.
+- **Answering:** the best chunks go to an LLM (Claude Sonnet 5 by default), which writes the answer and cites the chunks it used.
+- **Your choices:** when you create a knowledge base, the region, the vector store, the embedding model (fixed for good), the LLM and whether the reranker is on. When you upload, the parser and how to cut the chunks.
+- **Two ways in:** the portal, to create, look and test, and a REST API with an API key. The API has one address for managing knowledge bases (`api.skysql.com`) and a regional one for each knowledge base, for uploading and asking.
+- **Cost** is counted in MCU (MariaDB Compute Units): parsing by the page, embedding by the token, reranking and answers by the question. During the preview, 100 MCU a month are free, and then it stops until next month.
 
-**AI Retrieval:** results come here after the run.
-
-## What is tested
-
-1. **Document RAG.** All 5,254 English articles, one Markdown file per article, go into a document knowledge base. Each of the 33 test questions asks for the top 50 chunks. The chunks are turned into articles, and we check where the right article lands. There are four variants: hybrid with reranking (the default), hybrid, semantic, and full text.
-2. **Answers with sources.** For 10 questions, AI Retrieval writes an answer, and we check whether it cites the right article.
-3. **Text-to-SQL.** The article list and category tree of dataset S (29,460 articles in fi, sv and en) go into a MariaDB Cloud database, and a database knowledge base gets 14 questions. Each question has a gold SQL query, so its rows can be checked. One question is a follow-up in the same session.
-4. **Baseline.** The same 33 questions run on your own MariaDB: MariaDB Vector with the ready-made bge-m3 vectors of dataset S, FULLTEXT, and both fused with reciprocal rank fusion in SQL.
-
-**The questions** (`questions.tsv`) come from the MariaDB Vector demo: 10 in English, 10 in Swedish and 13 in Finnish, all about Finnish history. They are the 33 of its 37 questions whose answer article exists in English Wikipedia. The Swedish and Finnish questions test whether a multilingual embedding model finds English text from another language.
-
-## Cost
-
-AI Retrieval is measured in MCU (MariaDB Compute Units). The free tier is 100 MCU a month. Rates are from [Usage and Billing](https://mariadb.com/docs/mariadb-cloud/cloud-ai/ai-retrieval/usage-and-billing).
-
-| Step | Estimate | How |
-|---|---|---|
-| Embedding the 5,254 articles (6.9 M tokens) | ~9 MCU | 1.33 MCU per 1 M tokens (Cohere Embed 3) |
-| Basic parsing | 32–75 MCU | 6 MCU per 1,000 pages. The docs don't say how a "page" of Markdown is counted: 1 per file gives 32 |
-| Scoring: 4 variants × 33 questions | ~1 MCU | Retrieval is free; reranking costs 6 MCU per 1,000 queries |
-| 10 generated answers | ~2 MCU | Claude Sonnet 5 |
-| Text-to-SQL: semantic map + 14 questions | ~23 MCU | 16 MCU per map build, 0.5 per question |
-| **Total** | **~67–110 MCU** | Close to the free tier: do the pilot first |
-
-The vector store is a MariaDB Cloud Serverless service. It is billed as a normal service, separately from AI Retrieval.
-
-## Tutorial, step by step
+## Tutorial: your first knowledge base
 
 You need:
 
 - Python 3.10 or newer
-- A MariaDB Cloud account (https://mariadb.com/products/cloud/); the free tier is enough for the pilot
-- For the baseline: Docker or your own MariaDB 11.8+, and [Ollama](https://ollama.com)
+- A MariaDB Cloud account (https://mariadb.com/products/cloud/). The free tier covered this whole test.
 
-### 1. Get the code
+### 1. Get the code and the data
 
 ```bash
 git clone https://github.com/robertsilen/mariadb-ai-retrieval-wikipedia.git
@@ -80,129 +57,249 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
+python get_data.py
 ```
 
-### 2. Download dataset S
+`get_data.py` downloads the English articles of dataset S, and their vectors for the comparison, into `data/`, and checks the checksums. Add `--all` for the Finnish and Swedish files too; only Text-to-SQL needs them.
 
-```bash
-python get_data.py --all
-```
-
-This puts the release files of dataset S in `data/` (about 58 MB) and checks their checksums. Without `--all` you get only the English articles and vectors.
-
-### 3. Turn the articles into Markdown files
+### 2. Turn the articles into Markdown files
 
 ```bash
 python export_markdown.py
 python export_markdown.py --pilot 300
 ```
 
-The first command writes 5,254 files to `data/markdown/`, named `<page_id>-<title>.md`, so every chunk traces back to its article. The second writes a 300-file pilot to `data/markdown-pilot-300/`: the 33 answer articles plus 267 random others, the same ones every time.
+The first command writes one file per article, 5,254 in all, to `data/markdown/`. Each file starts with the title and the Wikipedia URL, and is named `<page_id>-<title>.md`, so every chunk AI Retrieval returns can be traced back to its article. The second command makes a small first batch of 300 files in `data/markdown-pilot-300/`: the 33 articles that answer the test questions, plus 267 random others.
 
-### 4. Create the document knowledge base
+### 3. Create the knowledge base in the portal
 
-Everything here happens in the [MariaDB Cloud portal](https://app.skysql.com). It takes about 15 minutes, most of it waiting.
+Everything in this step happens in the [MariaDB Cloud portal](https://app.skysql.com). It takes about 15 minutes, most of it waiting.
 
-**4.1 A database for the vectors.** A knowledge base keeps its chunks and vectors in a MariaDB Cloud database of yours: MariaDB 11.8 or newer, in the same region as the knowledge base. On the **Dashboard**, click **Create New Service** and choose a **Serverless** service on AWS in `us-east-1`. Wait until it says *Healthy*.
+**3.1 A database for the vectors.** The knowledge base stores its chunks and vectors in a MariaDB Cloud database of yours: MariaDB 11.8 or newer, in the same region. On the **Dashboard**, click **Create New Service** and choose a **Serverless** service on AWS in `us-east-1`. Wait until it says *Healthy*. (Or skip this, and pick *Auto-provision new service* in the form below.)
 
 ![The MariaDB Cloud Dashboard with one Serverless service in us-east-1. Create New Service and AI Retrieval in the left menu are marked.](images/mariadb-cloud-services.png)
 
-You can skip this step and pick *Auto-provision new service* in the form below instead. We made our own so we could see what the knowledge base puts in it.
+**3.2 Open AI Retrieval.** Click **AI Retrieval** in the left menu (under *AI & Automation*), then **Create Knowledge Base**.
 
-**4.2 Open AI Retrieval.** Click **AI Retrieval** in the left menu (under *AI & Automation*), then **Create Knowledge Base**.
-
-**4.3 Fill in the form.**
+**3.3 Fill in the form.**
 
 ![The Create Knowledge Base form: Document Knowledge Base, AWS, Northern Virginia (us-east-1), Use existing service](images/mariadb-cloud-create-knowledge-base.png)
 
-| Setting | Choose |
-|---|---|
-| Type | **Document Knowledge Base** |
-| Name, description | Anything. We used *Wikipedia S en (multilingual)*. |
-| Cloud Provider & Region | **AWS**, **Northern Virginia (us-east-1)**. Document knowledge bases also run in London (`eu-west-2`), Frankfurt (`eu-central-1`) and Singapore (`ap-southeast-1`); the database from 4.1 must be in the same one. |
-| Vector Store Configuration | **Use existing service** → the service from 4.1 |
-| Embedding model (scroll down) | **Cohere Embed 3 Multilingual.** **Not the default:** the form preselects Cohere Embed 3 English. It can't be changed later, and only Multilingual can match the Finnish and Swedish questions to English text. |
-| Generation model | Claude Sonnet 5 |
-| Reranker | On |
+| Setting | Choose | What it means |
+|---|---|---|
+| Type | **Document Knowledge Base** | Files, not tables |
+| Name, description | Anything | We used *Wikipedia S en (multilingual)* |
+| Cloud Provider & Region | **AWS**, **Northern Virginia (us-east-1)** | Where it runs. Document knowledge bases also run in London, Frankfurt and Singapore. The database from 3.1 must be in the same region. |
+| Vector Store Configuration | **Use existing service** → the service from 3.1 | Where the chunks and vectors are stored |
+| Embedding model (scroll down) | **Cohere Embed 3 Multilingual** | Turns text into vectors. **Not the default:** the form preselects Cohere Embed 3 English. It can't be changed later, and only Multilingual lets Finnish and Swedish questions find English text. The region also offers Cohere Embed 4 and Gemini Embedding 2, which we didn't test. |
+| Generation model | **Claude Sonnet 5** | Writes the answers. Claude Opus 5, Claude Fable 5.1 and Gemini 3.8 Flash are also offered. |
+| Reranker | **On** (the default) | Sorts the best chunks again. Each question can still turn it off, and our scripts test both. |
 
-Click **Create Knowledge Base**. The price shown next to the button is $0.125 per MCU; the free tier covers the first 100 MCU a month (see [Cost](#cost)).
+Click **Create Knowledge Base**. The price next to the button is $0.125 per MCU, after the free 100 MCU a month.
 
-**4.4 Wait for Ready.** The new knowledge base appears as a card on the AI Retrieval page. After a few minutes its status turns **Ready**.
+**3.4 Wait for Ready.** The knowledge base appears as a card on the AI Retrieval page. After a few minutes its status turns **Ready**.
 
-![The Knowledge Bases page with the card for Wikipedia S en (multilingual): Ready, 2,300 documents, 11,117 chunks, vector store my-service-8ira. The Create Knowledge Base button is marked.](images/mariadb-cloud-knowledge-bases.png)
+![The Knowledge Bases page with the card for Wikipedia S en (multilingual): Ready, 5,254 documents, 20,903 chunks, 68.75 MCU this month, vector store my-service-8ira. The Create Knowledge Base button and the MCU figure are marked.](images/mariadb-cloud-knowledge-bases.png)
 
-The card counts documents and chunks as they are ingested; this screenshot was taken halfway through the upload in step 7. **Test** lets you try questions in the portal, without code.
+The card counts documents and chunks as they come in, and **MCU this month** shows what the knowledge base has cost so far. This screenshot is from after the whole test.
 
-**4.5 Make an API key.** Click your name in the top right, then **API Keys** → **Create New** (or go straight to https://app.skysql.com/user-profile/api-keys). Copy the key: it is shown only once.
+### 4. Make an API key
+
+Click your name in the top right, then **API Keys** → **Create New** (or go straight to https://app.skysql.com/user-profile/api-keys). Copy the key: it is shown only once.
 
 ![The API Keys section of the MariaDB Cloud profile page, with the Create New button](images/mariadb-cloud-api-keys.png)
 
-**4.6 Put the key in `.env`:**
+Put it in `.env`:
 
 ```
 AIR_API_KEY=...
 ```
 
-That is all the scripts need. They find the knowledge base and its regional endpoint (`deployed_domain`) through the API. If you have more than one document knowledge base, run `python common.py` to list them with their ids, and add the one to use as `AIR_KB_ID=...`.
+That is all the scripts need: they find the knowledge base and its regional address through the API. `python common.py` lists your knowledge bases. If you have more than one, put the id of the one to use in `.env` as `AIR_KB_ID=...`.
 
-### 5. Upload the pilot and watch the cost
+### 5. Upload the articles
 
 ```bash
-python upload.py data/markdown-pilot-300
+python upload.py data/markdown-pilot-300     # optional: a small first batch
+python upload.py data/markdown               # everything; files already sent are skipped
 python status.py --wait
 ```
 
-`upload.py` sends 100 files per upload session with Basic parsing and Recursive chunking at 350 tokens. It remembers what it has sent, so you can run it again safely. `status.py` shows each document's status and the MCU your organization has used this month. The portal's **Monthly free tier** banner shows the same.
+`upload.py` sends 100 files at a time, which is the API's limit. The portal takes only 5. It asks for **Basic** parsing, which is enough for Markdown and costs an eighth of the default Layout-aware parser. It cuts the text into chunks of up to 350 tokens, the most the Cohere models take. It remembers what it has sent, so you can run it again safely.
 
-From the MCU used by the pilot, work out what all 5,254 articles will cost before you go on.
+`status.py --wait` shows how many documents are ready, and estimates the cost from the pages and the text. The pilot came to 977 pages, about 6 MCU. All 5,254 articles came to 9,885 pages and 20,903 chunks, and were ready within 20 minutes. The API doesn't report MCU: the real figure is **MCU this month** on the card.
 
-### 6. Score the pilot
+### 6. Ask a question
 
-```bash
-python evaluate.py --label pilot
-```
+**In the portal:** click **Test** on the card, and type a question.
 
-The pilot has only 300 articles, so it is easier than the real test. This step checks that everything works.
-
-### 7. Upload everything and score it
+**With the API:** `python common.py` prints `KB=...` and `ENDPOINT=...` for your knowledge base. Set them in your shell, along with the key:
 
 ```bash
-python upload.py data/markdown
-python status.py --wait
-python evaluate.py
+set -a; source .env; set +a      # puts AIR_API_KEY in the shell
+export KB=...                    # from python common.py
+export ENDPOINT=...              # from python common.py
 ```
 
-The 300 pilot files are skipped as duplicates. Ingestion runs 5 documents at a time, so expect it to take a while. The scores go to `results/ai-retrieval.md` and `.json`.
-
-### 8. Answers with sources
+Search: get the 3 best chunks.
 
 ```bash
-python answers.py
+curl -s "$ENDPOINT/ai/v1/knowledge-bases/$KB/retrieve-chunks" \
+  -H "X-API-Key: $AIR_API_KEY" -H "Content-Type: application/json" \
+  -d '{"query": "Which peace treaty ended the Winter War?", "top_k": 3,
+       "retrieval_method": "hybrid", "enable_rerank": false}'
 ```
 
-This writes `results/answers.md`: 10 answers, the articles each one cites, and whether the right article is among them. Read the answers yourself to judge them.
+The answer, shortened:
 
-### 9. The MariaDB baseline
+```json
+{
+  "query": "Which peace treaty ended the Winter War?",
+  "chunks": [
+    {"document_name": "4170780-Interim_Peace.md", "chunk_index": "0", "score": "0.0303",
+     "chunk_text": "# Interim Peace\n\nSource: https://en.wikipedia.org/wiki/Interim_Peace\n\nThe Interim Peace (Finnish: Välirauha, ..."},
+    {"document_name": "288706-Moscow_Peace_Treaty.md", "chunk_index": "0", "score": "0.0164",
+     "chunk_text": "# Moscow Peace Treaty\n\nSource: https://en.wikipedia.org/wiki/Moscow_Peace_Treaty\n\nThe Moscow Peace Treaty was signed by ..."},
+    {"document_name": "373210-Northern_War_of_16551660.md", "chunk_index": "23", "score": "0.0164",
+     "chunk_text": "Charles X Gustav fell ill in early 1660 and died on 23 February of that year. ..."}
+  ],
+  "retrieval_method": "hybrid",
+  "reranking_enabled": false
+}
+```
+
+With hybrid search the score only tells the order. Note the third chunk: it has no title, so nothing in it says which article it is from. That matters in the results below.
+
+An answer with sources:
+
+```bash
+curl -s "$ENDPOINT/ai/v1/knowledge-bases/$KB/retrieve-chunks-and-generate" \
+  -H "X-API-Key: $AIR_API_KEY" -H "Content-Type: application/json" \
+  -d '{"query": "Which peace treaty ended the Winter War?", "top_k": 5,
+       "retrieval_method": "hybrid", "enable_citations": true}'
+```
+
+```json
+{
+  "answer": "The Moscow Peace Treaty ended the Winter War. It was signed by Finland and the Soviet Union on 12 March 1940, ... [1]. This is also confirmed in the account of the Winter War itself ... [2], and in the description of the Interim Peace ... [3].",
+  "citations": [
+    {"citation_id": 1, "document_name": "288706-Moscow_Peace_Treaty.md", "chunk_text": "# Moscow Peace Treaty ..."},
+    {"citation_id": 2, "document_name": "33924-Winter_War.md", "chunk_text": "# Winter War ..."},
+    {"citation_id": 3, "document_name": "4170780-Interim_Peace.md", "chunk_text": "# Interim Peace ..."}
+  ],
+  "llm_model": "bedrock/anthropic.claude-sonnet-5",
+  "reranking_enabled": true,
+  "timings": {"retrieval_ms": 262, "reranking_ms": 118, "generation_ms": 2944, "total_ms": 3627}
+}
+```
+
+**With the scripts:** `python answers.py` asks 10 of the test questions this way, and writes the answers and their sources to `results/answers.md`.
+
+## Example questions and answers
+
+Real answers from `answers.py`, shortened. The questions can be in another language than the documents, and the answer comes back in the language of the question.
+
+**"Who was the president of Finland from 1956 to 1982?"** (English)
+
+> Urho Kekkonen served as the president of Finland from 1956 to 1982, making him the eighth and longest-serving president of Finland [1]. … He resigned in 1982 due to poor health [5].
+>
+> *Sources: Urho Kekkonen, List of heads of state of Finland, Kekkonen V cabinet. 4.4 s.*
+
+**"Fredsavtalet mellan Finland och Sovjetryssland i Dorpat 1920"** (Swedish: the 1920 peace treaty between Finland and Soviet Russia in Dorpat)
+
+> Fredsavtalet mellan Finland och Sovjetryssland undertecknades den 14 oktober 1920 i Tartu (Dorpat), Estland, … efter förhandlingar som pågått i nästan fem månader. …
+>
+> *Sources: Treaty of Tartu (Finland–Russia), Erich cabinet. 9.4 s.*
+
+**"Vem var Finlands första president?"** (Swedish: who was Finland's first president?)
+
+> Enligt tidslinjen för finsk historia blev Kaarlo Juho Ståhlberg Finlands första president, den 26 juli 1919 [7]. …
+>
+> *Sources: Timeline of Finnish history, List of candidates in Finnish presidential elections. 3.2 s.*
+
+Right, though it found the answer in a timeline and not in the article about Ståhlberg.
+
+**"Mitä suomettuminen tarkoitti kylmän sodan aikana?"** (Finnish: what did Finlandization mean during the Cold War?)
+
+> Suomettuminen (Finlandization) tarkoitti prosessia, jossa yksi voimakas valtio sai pienemmän naapurivaltion pidättäytymään vastustamasta sen ulkopolitiikkaa, mutta antoi sille säilyttää nimellisen itsenäisyyden … [2].
+>
+> *Source: Finlandization. 10.4 s.*
+
+**"Kuka johti Suomen armeijaa talvisodassa ja jatkosodassa?"** (Finnish: who led the Finnish army in the Winter War and the Continuation War?)
+
+> Information not found in context.
+
+The answer is Mannerheim, but the search didn't bring up his article. At least the LLM didn't make something up.
+
+All 10: [results/answers.md](results/answers.md).
+
+## How well does it work?
+
+**The test.** 33 questions about Finnish history: 10 in English, 10 in Swedish and 13 in Finnish. They come from the [MariaDB Vector demo](https://github.com/MariaDB/mariadb-vector-wikipedia-rag), and each has one Wikipedia article that answers it. For each question we ask AI Retrieval for the 50 best chunks, see which articles they come from, and check whether the right article is among the first 5. The Swedish and Finnish questions test whether it finds English text from another language.
+
+**The comparison.** The same questions on our own MariaDB 12.2, with MariaDB Vector: the same English articles, one vector per article. The vectors are the ready-made bge-m3 vectors of dataset S.
+
+| Right article in the top 5 | All | English | Swedish | Finnish | Time per question |
+|---|---|---|---|---|---|
+| AI Retrieval: hybrid + reranker (the default) | 52% | 80% | 60% | 23% | 3.8 s |
+| AI Retrieval: hybrid, no reranker | 58% | 80% | 70% | 31% | 0.6 s |
+| AI Retrieval: semantic | 55% | 70% | 50% | 46% | 0.5 s |
+| MariaDB Vector (bge-m3) | **76%** | 60% | **90%** | **77%** | 0.1 s* |
+| MariaDB hybrid (vector + FULLTEXT) | 73% | **80%** | **90%** | 54% | 0.1 s* |
+
+\* MariaDB ran on a laptop (MacBook M4); AI Retrieval was asked from Europe in `us-east-1`. So the times show how they feel to use, not which is faster.
+
+- **English:** AI Retrieval is as good as MariaDB's hybrid search. Its chunks are good at details: for "Who was the president of Finland from 1956 to 1982?" it puts *Urho Kekkonen* 2nd (semantic) or 4th (hybrid). One vector for a whole article puts it 17th.
+- **Finnish and Swedish:** this is where it falls behind. Question by question, AI Retrieval's hybrid search beats MariaDB Vector on 9 questions (6 of them English) and loses on 19 (17 of them Finnish or Swedish). Many misses find the right topic but the wrong article: *Hanko Naval Base* for Porkkala, *Battle of Vyborg Bay* and *Winter War* for the Continuation War. Our best explanation: a chunk doesn't know which article it comes from. Only the first chunk has the title, and the chunking keeps no headings. One vector for the whole article keeps the topic, and that matters most when the question is in another language.
+- **Reranker:** it helps the very first result a little, but it pushed the right article out of the top 10 for 4 questions (3 Finnish, 1 Swedish), and in for none. It also adds about 3 seconds.
+- **Hybrid search and other languages:** its full-text half matches Swedish words such as *och* ("and") in the few English articles that contain Swedish: book titles in a list of works or sources, or song lyrics. Those articles are short, so a few such words are enough. That is why *Eirik Hornborg* (a historian whose works are listed in Swedish) and *Battle of Ruona–Salmi* come first for Swedish questions that have nothing to do with them. MariaDB's own hybrid search has the same problem with Finnish.
+- **Pilot vs. full:** with the 300 pilot articles, 73% (hybrid + reranker), 82% (hybrid) and 85% (semantic) were in the top 5. Fewer articles means fewer wrong ones to compete with.
+- **Answers:** the expected article was cited in 6 of 10 answers. Two more answers were right but cited other articles: *Pehr Evind Svinhufvud's first senate* instead of *Pehr Evind Svinhufvud*, and *Timeline of Finnish history* for Finland's first president. The other two, one Swedish and one Finnish, said "Information not found in context". The answers took 2 to 13 seconds.
+
+All the numbers, also hit@1, hit@10, MRR and every question: [comparison](results/comparison.md), [AI Retrieval](results/ai-retrieval.md), [pilot](results/pilot.md), [MariaDB baseline](results/baseline.md), [answers](results/answers.md).
+
+### Run the measurements yourself (optional)
+
+```bash
+python evaluate.py --label pilot     # after uploading only the pilot
+python evaluate.py                   # after uploading everything
+```
+
+`evaluate.py` asks the 33 questions in four ways: hybrid with and without the reranker, semantic, and full text. It writes `results/ai-retrieval.md`. Retrieving costs no MCU. Reranking costs 6 MCU per 1,000 questions.
+
+For the MariaDB side you need Docker (or your own MariaDB 11.8+) and [Ollama](https://ollama.com):
 
 ```bash
 docker compose up -d
 ollama pull bge-m3
 python baseline.py --load
-```
-
-`docker compose` starts a MariaDB on port 3310; or set `BASELINE_DB_*` in `.env` to use your own. `--load` creates two tables, `article_en` (with a FULLTEXT index) and `article_en_vector` (`VECTOR(1024)` with a vector index, M=16), and loads them in about 15 seconds. It then scores the vector, FULLTEXT and hybrid searches. Later runs need only `python baseline.py`.
-
-### 10. Compare
-
-```bash
 python compare.py
 ```
 
-This writes `results/comparison.md`, with all the runs in one table.
+`docker compose` starts a MariaDB on port 3310; or set `BASELINE_DB_*` in `.env` to use your own. `--load` creates the tables `article_en` (with a FULLTEXT index) and `article_en_vector` (`VECTOR(1024)` with a vector index), and loads them in about 15 seconds. `baseline.py` then embeds each question with bge-m3 in Ollama (83 ms) and searches in SQL (17 ms for the vector search). Hybrid merges the vector and FULLTEXT lists with reciprocal rank fusion, in one SQL statement. `compare.py` puts everything in `results/comparison.md`.
 
-### 11. Text-to-SQL
+## Cost
 
-1. Use the service from step 4.1, or create another one the same way, and put its connection details in `.env` as `SQL_DB_HOST`, `SQL_DB_PORT`, `SQL_DB_USER` and `SQL_DB_PASSWORD`. Then load the tables:
+The knowledge base card showed **68.75 MCU** after the whole test: the pilot, the full upload, the scoring and the 10 answers. That matches the published rates ([Usage and Billing](https://mariadb.com/docs/mariadb-cloud/cloud-ai/ai-retrieval/usage-and-billing)) almost exactly:
+
+| Step | Measured | MCU at the published rate |
+|---|---|---|
+| Basic parsing | 9,885 pages (about 2,250 bytes of text a page) | 59.3 |
+| Embedding | about 5.6 M tokens, 20,903 chunks | ~7.4 |
+| Reranking and answers | 2 scoring runs with the reranker, 10 answers | ~2 |
+| **Total** | | **~68.7** |
+
+The figure comes in late and in steps: right after the test the card showed 59.22 MCU, only the parsing, and half an hour later 68.75.
+
+The vector store is a normal MariaDB Cloud service, billed separately from AI Retrieval.
+
+## Text-to-SQL (not tested yet)
+
+Everything is ready for a database knowledge base, but it hasn't been run. It would cost about 23 MCU: 16 to build its map of the tables, and 0.5 per question.
+
+The test: the article list and category tree of dataset S (29,460 articles in Finnish, Swedish and English) go into a MariaDB Cloud database, and the knowledge base gets 14 questions. Each question has a hand-written SQL query, so the rows it returns can be checked. One question is a follow-up in the same session.
+
+1. Run `python get_data.py --all`. Put the connection details of a MariaDB Cloud service (the one from step 3.1 will do) in `.env` as `SQL_DB_HOST`, `SQL_DB_PORT`, `SQL_DB_USER` and `SQL_DB_PASSWORD`. Then load the tables:
 
    ```bash
    python sql_load.py
@@ -212,71 +309,42 @@ This writes `results/comparison.md`, with all the runs in one table.
 
 2. In the portal, go to **AI Retrieval** → **Create Knowledge Base** → **Database Knowledge Base**. Pick the service, then **Fetch schemas** → `wikipedia`, keep all tables, and create it. If the service has an IP allowlist, add the AI Retrieval IP address (see [Access and Security](https://mariadb.com/docs/mariadb-cloud/cloud-ai/ai-retrieval/access-and-security)).
 
-3. Wait for **Ready**, then run (the script finds the database knowledge base itself; with more than one, set `AIR_SQL_KB_ID` in `.env`):
+3. Wait for **Ready**, then run:
 
    ```bash
    python sql_evaluate.py
    ```
 
-   It writes `results/text-to-sql.md`, with each question, the SQL that was generated, and right or wrong.
+   It finds the database knowledge base itself (with more than one, set `AIR_SQL_KB_ID` in `.env`). It writes `results/text-to-sql.md`, with each question, the SQL that was generated, and whether the rows are right. Column order, column names and extra columns don't matter, and numbers may differ by 0.5%.
 
-### 12. Clean up
+## Clean up
 
-Delete the knowledge bases in the portal, and then the vector store service. Deleting a knowledge base does not delete the chunks in its vector store.
+Delete the knowledge base in the portal, and then the vector store service. Deleting a knowledge base does not delete the chunks in its vector store.
 
-## How the scoring works
+## Notes for developers
 
-- **Document RAG.** For each question we ask for the top 50 chunks, with `min_similarity` 0 so nothing is filtered out. Each chunk's file name gives its article, and each article keeps its best rank.
-  - **hit@k** is the share of questions whose answer article is among the first *k* articles.
-  - **MRR** is the average of 1/rank.
-  - The baseline is scored the same way, on articles directly.
-- **Text-to-SQL.** Our gold SQL runs on the same database. A question counts as right when every column of the gold answer appears among the returned columns with the same values. Column order, column names and extra columns don't matter, and numbers may differ by 0.5% for rounding.
+Things worth knowing if you build on AI Retrieval, as of December 2026. Also meant as feedback for the MariaDB team.
 
-## Results
+**From the docs and the API**
 
-### MariaDB baseline
+- **Documents must be in English.** Dataset S has 19,285 Finnish, 4,921 Swedish and 5,254 English articles; only the English ones could go in. Questions can be in other languages.
+- **The free tier is a hard stop.** 100 MCU a month for each organization. During the preview it can't go over: when it is used up, uploads and questions fail until next month.
+- **The default parser is the expensive one.** Layout-aware costs 48 MCU per 1,000 pages, Basic costs 6. For Markdown and plain text, Basic is enough.
+- **Bulk upload is only in the API.** The portal takes 5 files at a time. The API takes 100 per upload session: you get one upload address per file, send the files there, and confirm. That API is in the OpenAPI spec, not in the user docs.
+- **A search can quietly return fewer chunks than you asked for.** `min_similarity` defaults to 0.5. Our scripts set it to 0.
+- **Quotas:** 2 searches a second, 5 documents ingested at a time, 100 files per upload session, 50 MB per file. A document knowledge base runs on AWS only, in 4 regions; a database knowledge base runs in every region.
+- **The docs are clear**, and every page also comes as Markdown: add `.md` to the URL.
 
-MariaDB 12.2.2 on a MacBook (M4).
+**While running**
 
-- **Vectors:** the bge-m3 vectors of dataset S, one per article, with a vector index (M=16, `mhnsw_ef_search` 80).
-- **FULLTEXT:** in natural language mode, on title and text.
-- **Hybrid:** reciprocal rank fusion of the two top-50 lists, in one SQL statement.
-
-| Run | hit@1 | hit@5 | hit@10 | MRR | hit@5 en | hit@5 sv | hit@5 fi |
-|---|---|---|---|---|---|---|---|
-| MariaDB Vector (bge-m3) | 42% | 76% | 88% | 0.57 | 60% | 90% | 77% |
-| MariaDB FULLTEXT | 9% | 27% | 42% | 0.19 | 30% | 20% | 31% |
-| MariaDB hybrid (RRF) | 30% | 73% | 88% | 0.50 | 80% | 90% | 54% |
-
-- **Speed:** embedding a question took a median of 83 ms (bge-m3 in Ollama). The vector search in SQL took about 17 ms, and FULLTEXT about 4 ms.
-- **Hybrid** helps the English questions (60% → 80% in the top 5), where keywords match. It hurts the Finnish ones (77% → 54%): Finnish keywords don't match English text, so FULLTEXT only adds noise.
-- **Misses:** most come from questions that name the topic without its name, such as "Who was the president of Finland from 1956 to 1982?" (Urho Kekkonen, rank 17). One vector for a whole article blurs the detail. AI Retrieval's chunks should do better here.
-
-Details: [results/baseline.md](results/baseline.md).
-
-### AI Retrieval
-
-Not run yet. After step 7, the table comes from `results/ai-retrieval.md` and the side-by-side from `results/comparison.md`.
-
-### Text-to-SQL
-
-Not run yet. After step 11, the results come from `results/text-to-sql.md`.
-
-## Observations
-
-**Before running: from the docs and the API**
-
-- The docs are clear and current, and every page also comes as Markdown (add `.md` to the URL).
-- The upload API, webhooks, usage and quota endpoints are in the OpenAPI spec (https://apidocs.skysql.com) but not in the user docs. For thousands of files the API is the only practical way, apart from syncing an S3 or GCS bucket.
-- The quotas are modest for a preview:
-  - 2 retrieval requests per second
-  - 5 documents ingested at a time
-  - 100 files per upload session
-  - 50 MB per file
-- The OpenAPI spec lists `GET /ai/v1/knowledge-bases/{id}/usage` for MCU used and the limit, but in December 2026 it answered 404. The portal's **Monthly free tier** banner on the Billing page is the only place to see it.
-- A document knowledge base runs on AWS only (4 regions). A database knowledge base runs in every region.
-
-**While running:** comes here after the run: steps, time taken, what broke, MCU actually used.
+- **The English embedding is the default.** We first made a knowledge base with Cohere Embed 3 English without noticing, and had to make a new one.
+- **MCU only in the portal, and late.** The API has no MCU figure: `GET .../usage` (in the OpenAPI spec) answered 404, and `GET .../quotas/usage` has no MCU. The **Monthly free tier** banner still showed 0 MCU right after the pilot. To know the cost in advance, multiply pages and tokens by the rates yourself; for us that came out right.
+- **The API's counters stay at 0.** The knowledge base's `document_count` and `total_chunks` stayed 0 through the API, while the portal card showed the real numbers. The scripts count from the documents list instead.
+- **A page is about 2,250 bytes of text.** The docs don't say how a Markdown "page" is counted. Many long articles were mostly table padding: 85% of *Nicholas I of Russia* was spaces. So `export_markdown.py` squeezes runs of spaces first, which made the files 22% smaller and parsing cheaper.
+- **The parser name varies.** Every upload asked for Basic parsing, but 2,174 documents report parser `default` and 3,080 report `basic`. All were billed as Basic: at the Layout-aware rate the `default` ones alone would have cost about 170 MCU.
+- **Uploads can drop.** Sending files to the upload addresses in parallel gave dropped connections. Six at a time with retries worked.
+- **An unfinished upload blocks its files for an hour.** When our first run crashed between sending and confirming, the session stayed open. Sent again, the same files were reported as duplicates but never ingested: 100 articles were missing until we cancelled the session. `upload.py` now cleans this up by itself.
+- **Ingestion is fast.** The last document was ready 14 seconds after the last upload. The limit of 2 searches a second was no problem at this size.
 
 ## Files
 
@@ -284,17 +352,16 @@ Not run yet. After step 11, the results come from `results/text-to-sql.md`.
 |---|---|
 | `get_data.py` | Downloads dataset S and checks the checksums |
 | `export_markdown.py` | Writes one Markdown file per English article, optionally a pilot subset |
-| `upload.py` | Uploads files to the document knowledge base through upload sessions; can be run again safely |
-| `status.py` | Shows ingestion status and MCU used |
-| `evaluate.py` | Scores AI Retrieval with the 33 questions, in four variants |
-| `answers.py` | 10 generated answers with citations |
+| `upload.py` | Uploads files to the document knowledge base, 100 at a time; can be run again safely |
+| `status.py` | Shows how ingestion is going, and estimates the cost |
+| `answers.py` | 10 generated answers with their sources |
+| `evaluate.py` | Scores AI Retrieval with the 33 questions, in four ways |
 | `baseline.py` | Loads and scores MariaDB Vector, FULLTEXT and hybrid on your own MariaDB |
 | `compare.py` | Puts all the runs in one table |
-| `sql_load.py` | Loads the Text-to-SQL tables into a MariaDB database |
-| `sql_evaluate.py` | Scores the database knowledge base against gold SQL |
-| `questions.tsv` | The 33 test questions and their expected English articles |
-| `sql_questions.tsv` | The 14 Text-to-SQL questions with gold SQL |
-| `common.py` | Settings, the REST API client and the scoring, shared by the scripts |
+| `sql_load.py`, `sql_evaluate.py` | Text-to-SQL: load the tables, then score the database knowledge base |
+| `questions.tsv`, `sql_questions.tsv` | The 33 test questions, and the 14 Text-to-SQL questions with their SQL |
+| `common.py` | Settings, the API client and the scoring, shared by the scripts; run it to list your knowledge bases |
+| `results/` | What our runs produced |
 
 ## Licences
 

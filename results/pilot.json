@@ -1,0 +1,1730 @@
+{
+ "knowledge_base": {
+  "name": "Wikipedia S en (multilingual)",
+  "region": "us-east-1",
+  "configuration": {
+   "embedding_model": "bedrock/cohere.embed-multilingual-v3",
+   "embedding_provider": "bedrock",
+   "llm_model": "anthropic.claude-sonnet-5"
+  },
+  "reranker_enabled": true,
+  "document_count": 0,
+  "total_chunks": 0
+ },
+ "top_k": 50,
+ "summary": {
+  "hybrid+rerank": {
+   "all": {
+    "n": 33,
+    "hit@1": 0.45454545454545453,
+    "hit@5": 0.7272727272727273,
+    "hit@10": 0.8787878787878788,
+    "mrr": 0.5765368026876978
+   },
+   "en": {
+    "n": 10,
+    "hit@1": 0.7,
+    "hit@5": 0.9,
+    "hit@10": 1.0,
+    "mrr": 0.8166666666666667
+   },
+   "sv": {
+    "n": 10,
+    "hit@1": 0.6,
+    "hit@5": 0.8,
+    "hit@10": 0.9,
+    "mrr": 0.6886335403726708
+   },
+   "fi": {
+    "n": 13,
+    "hit@1": 0.15384615384615385,
+    "hit@5": 0.5384615384615384,
+    "hit@10": 0.7692307692307693,
+    "mrr": 0.30559326294620415
+   },
+   "median_ms": 2898
+  },
+  "hybrid": {
+   "all": {
+    "n": 33,
+    "hit@1": 0.5151515151515151,
+    "hit@5": 0.8181818181818182,
+    "hit@10": 0.9393939393939394,
+    "mrr": 0.6521885521885522
+   },
+   "en": {
+    "n": 10,
+    "hit@1": 0.7,
+    "hit@5": 0.9,
+    "hit@10": 1.0,
+    "mrr": 0.8111111111111111
+   },
+   "sv": {
+    "n": 10,
+    "hit@1": 0.7,
+    "hit@5": 0.8,
+    "hit@10": 0.8,
+    "mrr": 0.7483333333333333
+   },
+   "fi": {
+    "n": 13,
+    "hit@1": 0.23076923076923078,
+    "hit@5": 0.7692307692307693,
+    "hit@10": 1.0,
+    "mrr": 0.45598290598290603
+   },
+   "median_ms": 366
+  },
+  "semantic": {
+   "all": {
+    "n": 33,
+    "hit@1": 0.45454545454545453,
+    "hit@5": 0.8484848484848485,
+    "hit@10": 1.0,
+    "mrr": 0.6332010582010581
+   },
+   "en": {
+    "n": 10,
+    "hit@1": 0.6,
+    "hit@5": 0.9,
+    "hit@10": 1.0,
+    "mrr": 0.7166666666666667
+   },
+   "sv": {
+    "n": 10,
+    "hit@1": 0.5,
+    "hit@5": 0.8,
+    "hit@10": 1.0,
+    "mrr": 0.6587301587301587
+   },
+   "fi": {
+    "n": 13,
+    "hit@1": 0.3076923076923077,
+    "hit@5": 0.8461538461538461,
+    "hit@10": 1.0,
+    "mrr": 0.5493589743589744
+   },
+   "median_ms": 331
+  },
+  "fulltext": {
+   "all": {
+    "n": 33,
+    "hit@1": 0.2727272727272727,
+    "hit@5": 0.6060606060606061,
+    "hit@10": 0.696969696969697,
+    "mrr": 0.41025657843839664
+   },
+   "en": {
+    "n": 10,
+    "hit@1": 0.6,
+    "hit@5": 0.9,
+    "hit@10": 0.9,
+    "mrr": 0.716025641025641
+   },
+   "sv": {
+    "n": 10,
+    "hit@1": 0.2,
+    "hit@5": 0.5,
+    "hit@10": 0.7,
+    "mrr": 0.34004329004329004
+   },
+   "fi": {
+    "n": 13,
+    "hit@1": 0.07692307692307693,
+    "hit@5": 0.46153846153846156,
+    "hit@10": 0.5384615384615384,
+    "mrr": 0.22905982905982908
+   },
+   "median_ms": 325
+  }
+ },
+ "questions": {
+  "hybrid+rerank": [
+   {
+    "id": 1,
+    "lang": "en",
+    "rank": 1,
+    "ms": 3840,
+    "chunks": 50,
+    "top3": [
+     "Finnish Declaration of Independence",
+     "Carl Gustaf Emil Mannerheim",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 2,
+    "lang": "en",
+    "rank": 1,
+    "ms": 2870,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "Continuation War",
+     "Finlandization"
+    ]
+   },
+   {
+    "id": 3,
+    "lang": "en",
+    "rank": 1,
+    "ms": 3192,
+    "chunks": 50,
+    "top3": [
+     "Finnish Civil War",
+     "Battle of Helsinki",
+     "Battle of Viipuri"
+    ]
+   },
+   {
+    "id": 4,
+    "lang": "en",
+    "rank": 1,
+    "ms": 2676,
+    "chunks": 50,
+    "top3": [
+     "Moscow Peace Treaty",
+     "Winter War",
+     "Continuation War"
+    ]
+   },
+   {
+    "id": 5,
+    "lang": "en",
+    "rank": 1,
+    "ms": 2755,
+    "chunks": 50,
+    "top3": [
+     "Mannerheim Line",
+     "Winter War",
+     "Continuation War"
+    ]
+   },
+   {
+    "id": 6,
+    "lang": "en",
+    "rank": 2,
+    "ms": 2844,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "Grand Duchy of Finland",
+     "Finnish Civil War"
+    ]
+   },
+   {
+    "id": 7,
+    "lang": "en",
+    "rank": 6,
+    "ms": 3445,
+    "chunks": 50,
+    "top3": [
+     "Continuation War",
+     "Suomenlinna",
+     "Finland under Swedish rule"
+    ]
+   },
+   {
+    "id": 8,
+    "lang": "en",
+    "rank": 1,
+    "ms": 2953,
+    "chunks": 50,
+    "top3": [
+     "Cudgel War",
+     "Finland under Swedish rule",
+     "Great Wrath"
+    ]
+   },
+   {
+    "id": 9,
+    "lang": "sv",
+    "rank": 2,
+    "ms": 2969,
+    "chunks": 50,
+    "top3": [
+     "Khelyulya",
+     "Continuation War",
+     "Lapland War"
+    ]
+   },
+   {
+    "id": 10,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 2872,
+    "chunks": 50,
+    "top3": [
+     "Lapland War",
+     "Khelyulya",
+     "Military Museum of Finland"
+    ]
+   },
+   {
+    "id": 11,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 3680,
+    "chunks": 50,
+    "top3": [
+     "Treaty of Tartu (Finland–Russia)",
+     "Arvid Mörne",
+     "Vera Hjelt"
+    ]
+   },
+   {
+    "id": 12,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 3183,
+    "chunks": 50,
+    "top3": [
+     "Åland Islands dispute",
+     "Fort Bragg, California",
+     "Ryti–Ribbentrop Agreement"
+    ]
+   },
+   {
+    "id": 13,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 3384,
+    "chunks": 50,
+    "top3": [
+     "Finno-Soviet Treaty of 1948",
+     "John III of Sweden",
+     "Jörn Donner"
+    ]
+   },
+   {
+    "id": 14,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 2968,
+    "chunks": 50,
+    "top3": [
+     "Finnish War",
+     "Pyotr Bagration",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 15,
+    "lang": "sv",
+    "rank": 7,
+    "ms": 2981,
+    "chunks": 50,
+    "top3": [
+     "Finnish War",
+     "Suomen Joutsen",
+     "Arvid Mörne"
+    ]
+   },
+   {
+    "id": 16,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 2991,
+    "chunks": 50,
+    "top3": [
+     "Great Fire of Turku",
+     "Great Wrath",
+     "Torsten Thure Renvall"
+    ]
+   },
+   {
+    "id": 17,
+    "lang": "sv",
+    "rank": 23,
+    "ms": 2909,
+    "chunks": 50,
+    "top3": [
+     "Torsten Thure Renvall",
+     "Jörn Donner",
+     "Petter Forsström"
+    ]
+   },
+   {
+    "id": 18,
+    "lang": "fi",
+    "rank": 2,
+    "ms": 2963,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "Finlandization",
+     "Ryti–Ribbentrop Agreement"
+    ]
+   },
+   {
+    "id": 19,
+    "lang": "fi",
+    "rank": 5,
+    "ms": 2798,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "Suomen Joutsen",
+     "Ryti–Ribbentrop Agreement"
+    ]
+   },
+   {
+    "id": 20,
+    "lang": "fi",
+    "rank": 12,
+    "ms": 3197,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "Karjalan kunnailla",
+     "Petter Forsström"
+    ]
+   },
+   {
+    "id": 21,
+    "lang": "fi",
+    "rank": 9,
+    "ms": 2976,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "Great Wrath",
+     "Finland under Swedish rule"
+    ]
+   },
+   {
+    "id": 22,
+    "lang": "fi",
+    "rank": 20,
+    "ms": 2881,
+    "chunks": 50,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "Winter War",
+     "Suomen Joutsen"
+    ]
+   },
+   {
+    "id": 23,
+    "lang": "fi",
+    "rank": 1,
+    "ms": 2879,
+    "chunks": 50,
+    "top3": [
+     "Mäntsälä rebellion",
+     "Suomen Joutsen",
+     "Urho Kekkonen"
+    ]
+   },
+   {
+    "id": 24,
+    "lang": "fi",
+    "rank": 5,
+    "ms": 2715,
+    "chunks": 50,
+    "top3": [
+     "Suomen Joutsen",
+     "Ryti–Ribbentrop Agreement",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 25,
+    "lang": "fi",
+    "rank": 3,
+    "ms": 3168,
+    "chunks": 50,
+    "top3": [
+     "Finland under Swedish rule",
+     "Magnus Eriksson",
+     "Treaty of Nöteborg"
+    ]
+   },
+   {
+    "id": 26,
+    "lang": "fi",
+    "rank": 5,
+    "ms": 2891,
+    "chunks": 50,
+    "top3": [
+     "Kustaa Jalkanen",
+     "Winter War",
+     "Lapland War"
+    ]
+   },
+   {
+    "id": 27,
+    "lang": "fi",
+    "rank": 1,
+    "ms": 2876,
+    "chunks": 50,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "Winter War",
+     "Suomen Joutsen"
+    ]
+   },
+   {
+    "id": 28,
+    "lang": "fi",
+    "rank": 17,
+    "ms": 2823,
+    "chunks": 50,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "Shelling of Mainila",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 29,
+    "lang": "en",
+    "rank": 1,
+    "ms": 2635,
+    "chunks": 50,
+    "top3": [
+     "Urho Kekkonen",
+     "Juho Kusti Paasikivi",
+     "Finno-Soviet Treaty of 1948"
+    ]
+   },
+   {
+    "id": 30,
+    "lang": "en",
+    "rank": 2,
+    "ms": 2627,
+    "chunks": 50,
+    "top3": [
+     "Carl Gustaf Emil Mannerheim",
+     "Pehr Evind Svinhufvud",
+     "Finnish Civil War"
+    ]
+   },
+   {
+    "id": 31,
+    "lang": "sv",
+    "rank": 5,
+    "ms": 2547,
+    "chunks": 50,
+    "top3": [
+     "Juho Kusti Paasikivi",
+     "Pehr Evind Svinhufvud",
+     "2006 Finnish presidential election"
+    ]
+   },
+   {
+    "id": 32,
+    "lang": "fi",
+    "rank": 9,
+    "ms": 2791,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "Ryti–Ribbentrop Agreement",
+     "Shelling of Mainila"
+    ]
+   },
+   {
+    "id": 33,
+    "lang": "fi",
+    "rank": 8,
+    "ms": 2898,
+    "chunks": 50,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "Winter War",
+     "Shelling of Mainila"
+    ]
+   }
+  ],
+  "hybrid": [
+   {
+    "id": 1,
+    "lang": "en",
+    "rank": 1,
+    "ms": 364,
+    "chunks": 50,
+    "top3": [
+     "Finnish Declaration of Independence",
+     "Pehr Evind Svinhufvud",
+     "Finnish Civil War"
+    ]
+   },
+   {
+    "id": 2,
+    "lang": "en",
+    "rank": 1,
+    "ms": 358,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "Ryti–Ribbentrop Agreement",
+     "Finlandization"
+    ]
+   },
+   {
+    "id": 3,
+    "lang": "en",
+    "rank": 1,
+    "ms": 380,
+    "chunks": 50,
+    "top3": [
+     "Finnish Civil War",
+     "Battle of Viipuri",
+     "Iivo Ahava"
+    ]
+   },
+   {
+    "id": 4,
+    "lang": "en",
+    "rank": 2,
+    "ms": 403,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "Moscow Peace Treaty",
+     "Evacuation of Finnish Karelia"
+    ]
+   },
+   {
+    "id": 5,
+    "lang": "en",
+    "rank": 1,
+    "ms": 317,
+    "chunks": 50,
+    "top3": [
+     "Mannerheim Line",
+     "Winter War",
+     "Carl Gustaf Emil Mannerheim"
+    ]
+   },
+   {
+    "id": 6,
+    "lang": "en",
+    "rank": 2,
+    "ms": 391,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "Grand Duchy of Finland",
+     "Russification of Finland"
+    ]
+   },
+   {
+    "id": 7,
+    "lang": "en",
+    "rank": 1,
+    "ms": 383,
+    "chunks": 50,
+    "top3": [
+     "Great Wrath",
+     "Finland under Swedish rule",
+     "Suomenlinna"
+    ]
+   },
+   {
+    "id": 8,
+    "lang": "en",
+    "rank": 1,
+    "ms": 345,
+    "chunks": 50,
+    "top3": [
+     "Cudgel War",
+     "Finland under Swedish rule",
+     "Sveaborg rebellion"
+    ]
+   },
+   {
+    "id": 9,
+    "lang": "sv",
+    "rank": 3,
+    "ms": 399,
+    "chunks": 50,
+    "top3": [
+     "Lapland War",
+     "Winter War",
+     "Continuation War"
+    ]
+   },
+   {
+    "id": 10,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 372,
+    "chunks": 50,
+    "top3": [
+     "Lapland War",
+     "Winter War",
+     "Battle of Tienhaara"
+    ]
+   },
+   {
+    "id": 11,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 372,
+    "chunks": 50,
+    "top3": [
+     "Treaty of Tartu (Finland–Russia)",
+     "Winter War",
+     "Finno-Soviet Treaty of 1948"
+    ]
+   },
+   {
+    "id": 12,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 353,
+    "chunks": 50,
+    "top3": [
+     "Åland Islands dispute",
+     "Seeress (Germanic)",
+     "Anders Josef Europaeus"
+    ]
+   },
+   {
+    "id": 13,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 305,
+    "chunks": 50,
+    "top3": [
+     "Finno-Soviet Treaty of 1948",
+     "John III of Sweden",
+     "Jörn Donner"
+    ]
+   },
+   {
+    "id": 14,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 379,
+    "chunks": 50,
+    "top3": [
+     "Finnish War",
+     "Suomenlinna",
+     "Sweden–Finland"
+    ]
+   },
+   {
+    "id": 15,
+    "lang": "sv",
+    "rank": 12,
+    "ms": 353,
+    "chunks": 50,
+    "top3": [
+     "Finnish War",
+     "Winter War",
+     "Shelling of Mainila"
+    ]
+   },
+   {
+    "id": 16,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 351,
+    "chunks": 50,
+    "top3": [
+     "Great Fire of Turku",
+     "Torsten Thure Renvall",
+     "Finnish War"
+    ]
+   },
+   {
+    "id": 17,
+    "lang": "sv",
+    "rank": 15,
+    "ms": 377,
+    "chunks": 50,
+    "top3": [
+     "Suomenlinna",
+     "Jörn Donner",
+     "Moscow Peace Treaty"
+    ]
+   },
+   {
+    "id": 18,
+    "lang": "fi",
+    "rank": 1,
+    "ms": 297,
+    "chunks": 50,
+    "top3": [
+     "Finlandization",
+     "Winter War",
+     "Finnish Civil War"
+    ]
+   },
+   {
+    "id": 19,
+    "lang": "fi",
+    "rank": 5,
+    "ms": 325,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "Finland under Swedish rule",
+     "Ryti–Ribbentrop Agreement"
+    ]
+   },
+   {
+    "id": 20,
+    "lang": "fi",
+    "rank": 3,
+    "ms": 341,
+    "chunks": 50,
+    "top3": [
+     "Petter Forsström",
+     "Winter War",
+     "Evacuation of Finnish Karelia"
+    ]
+   },
+   {
+    "id": 21,
+    "lang": "fi",
+    "rank": 1,
+    "ms": 325,
+    "chunks": 50,
+    "top3": [
+     "Russification of Finland",
+     "Fort Bragg, California",
+     "Pyotr Bagration"
+    ]
+   },
+   {
+    "id": 22,
+    "lang": "fi",
+    "rank": 5,
+    "ms": 360,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "Arndt Pekurinen",
+     "Ryti–Ribbentrop Agreement"
+    ]
+   },
+   {
+    "id": 23,
+    "lang": "fi",
+    "rank": 2,
+    "ms": 366,
+    "chunks": 50,
+    "top3": [
+     "Urho Kekkonen",
+     "Mäntsälä rebellion",
+     "Pehr Evind Svinhufvud"
+    ]
+   },
+   {
+    "id": 24,
+    "lang": "fi",
+    "rank": 2,
+    "ms": 370,
+    "chunks": 50,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "February Manifesto",
+     "Russification of Finland"
+    ]
+   },
+   {
+    "id": 25,
+    "lang": "fi",
+    "rank": 2,
+    "ms": 377,
+    "chunks": 50,
+    "top3": [
+     "Magnus Eriksson",
+     "Treaty of Nöteborg",
+     "Finland under Swedish rule"
+    ]
+   },
+   {
+    "id": 26,
+    "lang": "fi",
+    "rank": 6,
+    "ms": 299,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "Nicholas I of Russia",
+     "Finland under Swedish rule"
+    ]
+   },
+   {
+    "id": 27,
+    "lang": "fi",
+    "rank": 1,
+    "ms": 362,
+    "chunks": 50,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "Finno-Soviet Treaty of 1948",
+     "Lapland War"
+    ]
+   },
+   {
+    "id": 28,
+    "lang": "fi",
+    "rank": 9,
+    "ms": 371,
+    "chunks": 50,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "Finland under Swedish rule",
+     "Shelling of Mainila"
+    ]
+   },
+   {
+    "id": 29,
+    "lang": "en",
+    "rank": 1,
+    "ms": 378,
+    "chunks": 50,
+    "top3": [
+     "Urho Kekkonen",
+     "Juho Kusti Paasikivi",
+     "Finno-Soviet Treaty of 1948"
+    ]
+   },
+   {
+    "id": 30,
+    "lang": "en",
+    "rank": 9,
+    "ms": 370,
+    "chunks": 50,
+    "top3": [
+     "Finnish Declaration of Independence",
+     "Finnish Civil War",
+     "February Manifesto"
+    ]
+   },
+   {
+    "id": 31,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 340,
+    "chunks": 50,
+    "top3": [
+     "Kaarlo Juho Ståhlberg",
+     "Finnish Declaration of Independence",
+     "2006 Finnish presidential election"
+    ]
+   },
+   {
+    "id": 32,
+    "lang": "fi",
+    "rank": 6,
+    "ms": 453,
+    "chunks": 50,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "Winter War",
+     "Finland under Swedish rule"
+    ]
+   },
+   {
+    "id": 33,
+    "lang": "fi",
+    "rank": 4,
+    "ms": 380,
+    "chunks": 50,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "Winter War",
+     "2006 Finnish presidential election"
+    ]
+   }
+  ],
+  "semantic": [
+   {
+    "id": 1,
+    "lang": "en",
+    "rank": 1,
+    "ms": 338,
+    "chunks": 50,
+    "top3": [
+     "Finnish Declaration of Independence",
+     "Pehr Evind Svinhufvud",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 2,
+    "lang": "en",
+    "rank": 1,
+    "ms": 334,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "Continuation War",
+     "Ryti–Ribbentrop Agreement"
+    ]
+   },
+   {
+    "id": 3,
+    "lang": "en",
+    "rank": 1,
+    "ms": 329,
+    "chunks": 50,
+    "top3": [
+     "Finnish Civil War",
+     "Battle of Viipuri",
+     "Battle of Helsinki"
+    ]
+   },
+   {
+    "id": 4,
+    "lang": "en",
+    "rank": 1,
+    "ms": 344,
+    "chunks": 50,
+    "top3": [
+     "Moscow Peace Treaty",
+     "Winter War",
+     "Lapland War"
+    ]
+   },
+   {
+    "id": 5,
+    "lang": "en",
+    "rank": 4,
+    "ms": 337,
+    "chunks": 50,
+    "top3": [
+     "Lapland War",
+     "Carl Gustaf Emil Mannerheim",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 6,
+    "lang": "en",
+    "rank": 4,
+    "ms": 341,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "Pehr Evind Svinhufvud",
+     "Russification of Finland"
+    ]
+   },
+   {
+    "id": 7,
+    "lang": "en",
+    "rank": 2,
+    "ms": 313,
+    "chunks": 50,
+    "top3": [
+     "Carl Gustaf Emil Mannerheim",
+     "Great Wrath",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 8,
+    "lang": "en",
+    "rank": 1,
+    "ms": 311,
+    "chunks": 50,
+    "top3": [
+     "Cudgel War",
+     "Vyborg Castle",
+     "Finland under Swedish rule"
+    ]
+   },
+   {
+    "id": 9,
+    "lang": "sv",
+    "rank": 3,
+    "ms": 331,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "Shelling of Mainila",
+     "Continuation War"
+    ]
+   },
+   {
+    "id": 10,
+    "lang": "sv",
+    "rank": 2,
+    "ms": 322,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "Lapland War",
+     "Petter Forsström"
+    ]
+   },
+   {
+    "id": 11,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 352,
+    "chunks": 50,
+    "top3": [
+     "Treaty of Tartu (Finland–Russia)",
+     "Moscow Peace Treaty",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 12,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 327,
+    "chunks": 50,
+    "top3": [
+     "Åland Islands dispute",
+     "Seeress (Germanic)",
+     "Anders Josef Europaeus"
+    ]
+   },
+   {
+    "id": 13,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 282,
+    "chunks": 50,
+    "top3": [
+     "Finno-Soviet Treaty of 1948",
+     "Seeress (Germanic)",
+     "Finlandization"
+    ]
+   },
+   {
+    "id": 14,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 320,
+    "chunks": 50,
+    "top3": [
+     "Finnish War",
+     "Finland under Swedish rule",
+     "Suomenlinna"
+    ]
+   },
+   {
+    "id": 15,
+    "lang": "sv",
+    "rank": 7,
+    "ms": 345,
+    "chunks": 50,
+    "top3": [
+     "Vyborg Castle",
+     "Anders Josef Europaeus",
+     "Finland under Swedish rule"
+    ]
+   },
+   {
+    "id": 16,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 324,
+    "chunks": 50,
+    "top3": [
+     "Great Fire of Turku",
+     "Vyborg Castle",
+     "Anders Josef Europaeus"
+    ]
+   },
+   {
+    "id": 17,
+    "lang": "sv",
+    "rank": 9,
+    "ms": 323,
+    "chunks": 50,
+    "top3": [
+     "Moscow Peace Treaty",
+     "Carl Gustaf Emil Mannerheim",
+     "Jäniskoski-Niskakoski territory"
+    ]
+   },
+   {
+    "id": 18,
+    "lang": "fi",
+    "rank": 1,
+    "ms": 328,
+    "chunks": 50,
+    "top3": [
+     "Finlandization",
+     "Winter War",
+     "Finnish Civil War"
+    ]
+   },
+   {
+    "id": 19,
+    "lang": "fi",
+    "rank": 1,
+    "ms": 325,
+    "chunks": 50,
+    "top3": [
+     "Early 1990s depression in Finland",
+     "Finland under Swedish rule",
+     "Petter Forsström"
+    ]
+   },
+   {
+    "id": 20,
+    "lang": "fi",
+    "rank": 2,
+    "ms": 326,
+    "chunks": 50,
+    "top3": [
+     "Petter Forsström",
+     "Evacuation of Finnish Karelia",
+     "Seeress (Germanic)"
+    ]
+   },
+   {
+    "id": 21,
+    "lang": "fi",
+    "rank": 1,
+    "ms": 353,
+    "chunks": 50,
+    "top3": [
+     "Russification of Finland",
+     "Petter Forsström",
+     "Finland under Swedish rule"
+    ]
+   },
+   {
+    "id": 22,
+    "lang": "fi",
+    "rank": 4,
+    "ms": 342,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "Arndt Pekurinen",
+     "Ryti–Ribbentrop Agreement"
+    ]
+   },
+   {
+    "id": 23,
+    "lang": "fi",
+    "rank": 3,
+    "ms": 341,
+    "chunks": 50,
+    "top3": [
+     "Petter Forsström",
+     "Finland under Swedish rule",
+     "Mäntsälä rebellion"
+    ]
+   },
+   {
+    "id": 24,
+    "lang": "fi",
+    "rank": 2,
+    "ms": 311,
+    "chunks": 50,
+    "top3": [
+     "Finnish Declaration of Independence",
+     "February Manifesto",
+     "Ryti–Ribbentrop Agreement"
+    ]
+   },
+   {
+    "id": 25,
+    "lang": "fi",
+    "rank": 2,
+    "ms": 331,
+    "chunks": 50,
+    "top3": [
+     "Finland under Swedish rule",
+     "Treaty of Nöteborg",
+     "Magnus Eriksson"
+    ]
+   },
+   {
+    "id": 26,
+    "lang": "fi",
+    "rank": 8,
+    "ms": 339,
+    "chunks": 50,
+    "top3": [
+     "Finland under Swedish rule",
+     "Winter War",
+     "Shelling of Mainila"
+    ]
+   },
+   {
+    "id": 27,
+    "lang": "fi",
+    "rank": 1,
+    "ms": 370,
+    "chunks": 50,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "Finland under Swedish rule",
+     "Petter Forsström"
+    ]
+   },
+   {
+    "id": 28,
+    "lang": "fi",
+    "rank": 3,
+    "ms": 337,
+    "chunks": 50,
+    "top3": [
+     "Evacuation of Finnish Karelia",
+     "Winter War",
+     "Paris Peace Treaties, 1947"
+    ]
+   },
+   {
+    "id": 29,
+    "lang": "en",
+    "rank": 1,
+    "ms": 329,
+    "chunks": 50,
+    "top3": [
+     "Urho Kekkonen",
+     "2006 Finnish presidential election",
+     "Finland–India relations"
+    ]
+   },
+   {
+    "id": 30,
+    "lang": "en",
+    "rank": 6,
+    "ms": 323,
+    "chunks": 50,
+    "top3": [
+     "Finnish Declaration of Independence",
+     "Finnish Civil War",
+     "Carl Gustaf Emil Mannerheim"
+    ]
+   },
+   {
+    "id": 31,
+    "lang": "sv",
+    "rank": 2,
+    "ms": 286,
+    "chunks": 50,
+    "top3": [
+     "2006 Finnish presidential election",
+     "Kaarlo Juho Ståhlberg",
+     "Pehr Evind Svinhufvud"
+    ]
+   },
+   {
+    "id": 32,
+    "lang": "fi",
+    "rank": 10,
+    "ms": 342,
+    "chunks": 50,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "Winter War",
+     "Battle of Tienhaara"
+    ]
+   },
+   {
+    "id": 33,
+    "lang": "fi",
+    "rank": 2,
+    "ms": 331,
+    "chunks": 50,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "Juho Kusti Paasikivi",
+     "Urho Kekkonen"
+    ]
+   }
+  ],
+  "fulltext": [
+   {
+    "id": 1,
+    "lang": "en",
+    "rank": 1,
+    "ms": 320,
+    "chunks": 50,
+    "top3": [
+     "Finnish Declaration of Independence",
+     "Pehr Evind Svinhufvud",
+     "Paris Peace Treaties, 1947"
+    ]
+   },
+   {
+    "id": 2,
+    "lang": "en",
+    "rank": 1,
+    "ms": 369,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "Ryti–Ribbentrop Agreement",
+     "Moscow Peace Treaty"
+    ]
+   },
+   {
+    "id": 3,
+    "lang": "en",
+    "rank": 1,
+    "ms": 361,
+    "chunks": 50,
+    "top3": [
+     "Finnish Civil War",
+     "Treaty of Tartu (Finland–Russia)",
+     "Battle of Viipuri"
+    ]
+   },
+   {
+    "id": 4,
+    "lang": "en",
+    "rank": 1,
+    "ms": 330,
+    "chunks": 50,
+    "top3": [
+     "Moscow Peace Treaty",
+     "Treaty of Nöteborg",
+     "Consulate of Russia, Åland"
+    ]
+   },
+   {
+    "id": 5,
+    "lang": "en",
+    "rank": 2,
+    "ms": 311,
+    "chunks": 50,
+    "top3": [
+     "Karelian Proper language",
+     "Mannerheim Line",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 6,
+    "lang": "en",
+    "rank": 1,
+    "ms": 317,
+    "chunks": 50,
+    "top3": [
+     "Grand Duchy of Finland",
+     "Nicholas I of Russia",
+     "Russification of Finland"
+    ]
+   },
+   {
+    "id": 7,
+    "lang": "en",
+    "rank": 3,
+    "ms": 356,
+    "chunks": 50,
+    "top3": [
+     "Eva Merthen",
+     "Finland under Swedish rule",
+     "Great Wrath"
+    ]
+   },
+   {
+    "id": 8,
+    "lang": "en",
+    "rank": 1,
+    "ms": 422,
+    "chunks": 50,
+    "top3": [
+     "Cudgel War",
+     "Finland under Swedish rule",
+     "Great Reduction"
+    ]
+   },
+   {
+    "id": 9,
+    "lang": "sv",
+    "rank": 7,
+    "ms": 329,
+    "chunks": 50,
+    "top3": [
+     "Vera Hjelt",
+     "Arvid Mörne",
+     "Finnish War"
+    ]
+   },
+   {
+    "id": 10,
+    "lang": "sv",
+    "rank": 3,
+    "ms": 276,
+    "chunks": 50,
+    "top3": [
+     "Finnish War",
+     "Vera Hjelt",
+     "Lapland War"
+    ]
+   },
+   {
+    "id": 11,
+    "lang": "sv",
+    "rank": 3,
+    "ms": 352,
+    "chunks": 50,
+    "top3": [
+     "Arvid Mörne",
+     "Vera Hjelt",
+     "Treaty of Tartu (Finland–Russia)"
+    ]
+   },
+   {
+    "id": 12,
+    "lang": "sv",
+    "rank": null,
+    "ms": 308,
+    "chunks": 0,
+    "top3": []
+   },
+   {
+    "id": 13,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 351,
+    "chunks": 35,
+    "top3": [
+     "Finno-Soviet Treaty of 1948",
+     "Arvid Mörne",
+     "Torsten Thure Renvall"
+    ]
+   },
+   {
+    "id": 14,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 365,
+    "chunks": 50,
+    "top3": [
+     "Finnish War",
+     "Russification of Finland",
+     "Arvid Mörne"
+    ]
+   },
+   {
+    "id": 15,
+    "lang": "sv",
+    "rank": 11,
+    "ms": 334,
+    "chunks": 50,
+    "top3": [
+     "Finnish War",
+     "Arvid Mörne",
+     "Det Vita Finland"
+    ]
+   },
+   {
+    "id": 16,
+    "lang": "sv",
+    "rank": 3,
+    "ms": 263,
+    "chunks": 43,
+    "top3": [
+     "Arvid Mörne",
+     "Torsten Thure Renvall",
+     "Great Fire of Turku"
+    ]
+   },
+   {
+    "id": 17,
+    "lang": "sv",
+    "rank": null,
+    "ms": 314,
+    "chunks": 25,
+    "top3": [
+     "Finnish War",
+     "Suomenlinna",
+     "Jörn Donner"
+    ]
+   },
+   {
+    "id": 18,
+    "lang": "fi",
+    "rank": 2,
+    "ms": 323,
+    "chunks": 5,
+    "top3": [
+     "Winter War",
+     "Finlandization"
+    ]
+   },
+   {
+    "id": 19,
+    "lang": "fi",
+    "rank": null,
+    "ms": 342,
+    "chunks": 50,
+    "top3": [
+     "Suomen Joutsen",
+     "Erkki Liikanen",
+     "Timo Jalkanen"
+    ]
+   },
+   {
+    "id": 20,
+    "lang": "fi",
+    "rank": null,
+    "ms": 299,
+    "chunks": 2,
+    "top3": [
+     "Winter War",
+     "Petter Forsström"
+    ]
+   },
+   {
+    "id": 21,
+    "lang": "fi",
+    "rank": 3,
+    "ms": 308,
+    "chunks": 26,
+    "top3": [
+     "Pyotr Bagration",
+     "Helena Westermarck",
+     "Russification of Finland"
+    ]
+   },
+   {
+    "id": 22,
+    "lang": "fi",
+    "rank": null,
+    "ms": 266,
+    "chunks": 3,
+    "top3": [
+     "Winter War",
+     "Carl Gustaf Emil Mannerheim"
+    ]
+   },
+   {
+    "id": 23,
+    "lang": "fi",
+    "rank": 5,
+    "ms": 320,
+    "chunks": 27,
+    "top3": [
+     "Urho Kekkonen",
+     "Suomen Joutsen",
+     "Fort Bragg, California"
+    ]
+   },
+   {
+    "id": 24,
+    "lang": "fi",
+    "rank": 3,
+    "ms": 303,
+    "chunks": 50,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "Suomen Joutsen",
+     "February Manifesto"
+    ]
+   },
+   {
+    "id": 25,
+    "lang": "fi",
+    "rank": 2,
+    "ms": 312,
+    "chunks": 8,
+    "top3": [
+     "Magnus Eriksson",
+     "Treaty of Nöteborg",
+     "Finland under Swedish rule"
+    ]
+   },
+   {
+    "id": 26,
+    "lang": "fi",
+    "rank": null,
+    "ms": 325,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "Kustaa Jalkanen",
+     "Lapland War"
+    ]
+   },
+   {
+    "id": 27,
+    "lang": "fi",
+    "rank": 1,
+    "ms": 326,
+    "chunks": 50,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "Suomen Joutsen",
+     "Finno-Soviet Treaty of 1948"
+    ]
+   },
+   {
+    "id": 28,
+    "lang": "fi",
+    "rank": null,
+    "ms": 325,
+    "chunks": 15,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "Urho Kekkonen",
+     "Shelling of Mainila"
+    ]
+   },
+   {
+    "id": 29,
+    "lang": "en",
+    "rank": 4,
+    "ms": 357,
+    "chunks": 50,
+    "top3": [
+     "Juho Kusti Paasikivi",
+     "Jouko Kajanoja",
+     "Kyiv"
+    ]
+   },
+   {
+    "id": 30,
+    "lang": "en",
+    "rank": 13,
+    "ms": 336,
+    "chunks": 50,
+    "top3": [
+     "Cajander I cabinet",
+     "Carl Enckell",
+     "Finnish Civil War"
+    ]
+   },
+   {
+    "id": 31,
+    "lang": "sv",
+    "rank": 6,
+    "ms": 350,
+    "chunks": 50,
+    "top3": [
+     "Helena Westermarck",
+     "Mjölnir",
+     "Kagal (Finnish resistance movement)"
+    ]
+   },
+   {
+    "id": 32,
+    "lang": "fi",
+    "rank": 9,
+    "ms": 475,
+    "chunks": 50,
+    "top3": [
+     "Suomen Joutsen",
+     "Winter War",
+     "Ryti–Ribbentrop Agreement"
+    ]
+   },
+   {
+    "id": 33,
+    "lang": "fi",
+    "rank": null,
+    "ms": 325,
+    "chunks": 7,
+    "top3": [
+     "Winter War",
+     "Ryti–Ribbentrop Agreement",
+     "2006 Finnish presidential election"
+    ]
+   }
+  ]
+ },
+ "mcu_used_before": "n/a (see the portal's Monthly free tier banner)",
+ "mcu_used_after": "n/a (see the portal's Monthly free tier banner)"
+}

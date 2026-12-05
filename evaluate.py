@@ -1,4 +1,4 @@
-"""Step 6: score AI Retrieval with the 33 test questions.
+"""Measurements (optional): score AI Retrieval with the 33 test questions.
 
     python evaluate.py                  # all four search variants
     python evaluate.py --runs hybrid+rerank

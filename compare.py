@@ -1,4 +1,4 @@
-"""Step 8: put AI Retrieval and the MariaDB baseline side by side.
+"""Measurements (optional): put AI Retrieval and the MariaDB baseline side by side.
 
     python compare.py        # reads results/*.json, writes results/comparison.md
 """

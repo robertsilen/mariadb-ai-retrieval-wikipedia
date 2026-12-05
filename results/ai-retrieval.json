@@ -1,0 +1,1738 @@
+{
+ "knowledge_base": {
+  "name": "Wikipedia S en (multilingual)",
+  "region": "us-east-1",
+  "configuration": {
+   "embedding_model": "bedrock/cohere.embed-multilingual-v3",
+   "embedding_provider": "bedrock",
+   "llm_model": "anthropic.claude-sonnet-5"
+  },
+  "reranker_enabled": true,
+  "document_count": 5254,
+  "total_chunks": 20903,
+  "total_pages": 9885
+ },
+ "top_k": 50,
+ "summary": {
+  "hybrid+rerank": {
+   "all": {
+    "n": 33,
+    "hit@1": 0.2727272727272727,
+    "hit@5": 0.5151515151515151,
+    "hit@10": 0.5454545454545454,
+    "mrr": 0.36261189530522026
+   },
+   "en": {
+    "n": 10,
+    "hit@1": 0.5,
+    "hit@5": 0.8,
+    "hit@10": 0.8,
+    "mrr": 0.5908725182863114
+   },
+   "sv": {
+    "n": 10,
+    "hit@1": 0.3,
+    "hit@5": 0.6,
+    "hit@10": 0.6,
+    "mrr": 0.399
+   },
+   "fi": {
+    "n": 13,
+    "hit@1": 0.07692307692307693,
+    "hit@5": 0.23076923076923078,
+    "hit@10": 0.3076923076923077,
+    "mrr": 0.15903595093916573
+   },
+   "median_ms": 3794
+  },
+  "hybrid": {
+   "all": {
+    "n": 33,
+    "hit@1": 0.24242424242424243,
+    "hit@5": 0.5757575757575758,
+    "hit@10": 0.6666666666666666,
+    "mrr": 0.36451782443877306
+   },
+   "en": {
+    "n": 10,
+    "hit@1": 0.3,
+    "hit@5": 0.8,
+    "hit@10": 0.8,
+    "mrr": 0.47975757575757577
+   },
+   "sv": {
+    "n": 10,
+    "hit@1": 0.3,
+    "hit@5": 0.7,
+    "hit@10": 0.7,
+    "mrr": 0.385
+   },
+   "fi": {
+    "n": 13,
+    "hit@1": 0.15384615384615385,
+    "hit@5": 0.3076923076923077,
+    "hit@10": 0.5384615384615384,
+    "mrr": 0.2601163422233656
+   },
+   "median_ms": 579
+  },
+  "semantic": {
+   "all": {
+    "n": 33,
+    "hit@1": 0.15151515151515152,
+    "hit@5": 0.5454545454545454,
+    "hit@10": 0.6666666666666666,
+    "mrr": 0.3202579190803828
+   },
+   "en": {
+    "n": 10,
+    "hit@1": 0.2,
+    "hit@5": 0.7,
+    "hit@10": 0.8,
+    "mrr": 0.4554761904761905
+   },
+   "sv": {
+    "n": 10,
+    "hit@1": 0.2,
+    "hit@5": 0.5,
+    "hit@10": 0.5,
+    "mrr": 0.33001322751322754
+   },
+   "fi": {
+    "n": 13,
+    "hit@1": 0.07692307692307693,
+    "hit@5": 0.46153846153846156,
+    "hit@10": 0.6923076923076923,
+    "mrr": 0.20873978075065033
+   },
+   "median_ms": 505
+  },
+  "fulltext": {
+   "all": {
+    "n": 33,
+    "hit@1": 0.06060606060606061,
+    "hit@5": 0.2727272727272727,
+    "hit@10": 0.42424242424242425,
+    "mrr": 0.1256551571001699
+   },
+   "en": {
+    "n": 10,
+    "hit@1": 0.1,
+    "hit@5": 0.4,
+    "hit@10": 0.8,
+    "mrr": 0.21226190476190476
+   },
+   "sv": {
+    "n": 10,
+    "hit@1": 0.0,
+    "hit@5": 0.2,
+    "hit@10": 0.3,
+    "mrr": 0.05805228758169935
+   },
+   "fi": {
+    "n": 13,
+    "hit@1": 0.07692307692307693,
+    "hit@5": 0.23076923076923078,
+    "hit@10": 0.23076923076923078,
+    "mrr": 0.11103678929765887
+   },
+   "median_ms": 409
+  }
+ },
+ "questions": {
+  "hybrid+rerank": [
+   {
+    "id": 1,
+    "lang": "en",
+    "rank": 4,
+    "ms": 6173,
+    "chunks": 50,
+    "top3": [
+     "Independence of Finland",
+     "Kingdom of Finland (1918)",
+     "Political history of Finland"
+    ]
+   },
+   {
+    "id": 2,
+    "lang": "en",
+    "rank": 1,
+    "ms": 6108,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "History of Finland",
+     "Operation Silver Fox"
+    ]
+   },
+   {
+    "id": 3,
+    "lang": "en",
+    "rank": 11,
+    "ms": 4724,
+    "chunks": 50,
+    "top3": [
+     "Battle of Varkaus",
+     "Battle of Rautu",
+     "Battle of Vilppula"
+    ]
+   },
+   {
+    "id": 4,
+    "lang": "en",
+    "rank": 1,
+    "ms": 3529,
+    "chunks": 50,
+    "top3": [
+     "Moscow Peace Treaty",
+     "Interim Peace",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 5,
+    "lang": "en",
+    "rank": 1,
+    "ms": 3736,
+    "chunks": 50,
+    "top3": [
+     "Mannerheim Line",
+     "U-asema",
+     "VT-line"
+    ]
+   },
+   {
+    "id": 6,
+    "lang": "en",
+    "rank": 3,
+    "ms": 3095,
+    "chunks": 50,
+    "top3": [
+     "Military of the Grand Duchy of Finland",
+     "Winter War",
+     "Grand Duchy of Finland"
+    ]
+   },
+   {
+    "id": 7,
+    "lang": "en",
+    "rank": 5,
+    "ms": 3779,
+    "chunks": 50,
+    "top3": [
+     "History of Turku",
+     "Governor-General of Finland",
+     "Finland under Swedish rule"
+    ]
+   },
+   {
+    "id": 8,
+    "lang": "en",
+    "rank": 1,
+    "ms": 7399,
+    "chunks": 50,
+    "top3": [
+     "Cudgel War",
+     "Hannu Krankka",
+     "Pohjalaisia (play)"
+    ]
+   },
+   {
+    "id": 9,
+    "lang": "sv",
+    "rank": null,
+    "ms": 7767,
+    "chunks": 50,
+    "top3": [
+     "Battle of Rovaniemi",
+     "Eirik Hornborg",
+     "Swedish Volunteer Company"
+    ]
+   },
+   {
+    "id": 10,
+    "lang": "sv",
+    "rank": 4,
+    "ms": 5292,
+    "chunks": 50,
+    "top3": [
+     "Battle of Rovaniemi",
+     "Swedish Volunteer Company",
+     "Operation Nordlicht (1944–1945)"
+    ]
+   },
+   {
+    "id": 11,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 5086,
+    "chunks": 50,
+    "top3": [
+     "Treaty of Tartu (Finland–Russia)",
+     "Arvid Mörne",
+     "Sword Scabbard Declaration"
+    ]
+   },
+   {
+    "id": 12,
+    "lang": "sv",
+    "rank": 2,
+    "ms": 3534,
+    "chunks": 50,
+    "top3": [
+     "Runar Karlsson",
+     "Åland Islands dispute",
+     "History of Finland"
+    ]
+   },
+   {
+    "id": 13,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 3645,
+    "chunks": 50,
+    "top3": [
+     "Finno-Soviet Treaty of 1948",
+     "Mikael Lybeck",
+     "Erik Adolf von Willebrand"
+    ]
+   },
+   {
+    "id": 14,
+    "lang": "sv",
+    "rank": 5,
+    "ms": 4717,
+    "chunks": 50,
+    "top3": [
+     "Battle of Ruona–Salmi",
+     "Battle of Koljonvirta",
+     "Johan Richard Danielson-Kalmari"
+    ]
+   },
+   {
+    "id": 15,
+    "lang": "sv",
+    "rank": null,
+    "ms": 3666,
+    "chunks": 50,
+    "top3": [
+     "Battle of Ruona–Salmi",
+     "Maamme",
+     "Russo-Swedish War (1495–1497)"
+    ]
+   },
+   {
+    "id": 16,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 3287,
+    "chunks": 50,
+    "top3": [
+     "Great Fire of Turku",
+     "Witch trials in Sweden",
+     "Royal Academy of Turku"
+    ]
+   },
+   {
+    "id": 17,
+    "lang": "sv",
+    "rank": null,
+    "ms": 3757,
+    "chunks": 50,
+    "top3": [
+     "Forest Sami",
+     "Eirik Hornborg",
+     "Arthur Hjelt"
+    ]
+   },
+   {
+    "id": 18,
+    "lang": "fi",
+    "rank": 5,
+    "ms": 2991,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "Sirpa Pietikäinen",
+     "Greater Finland"
+    ]
+   },
+   {
+    "id": 19,
+    "lang": "fi",
+    "rank": 34,
+    "ms": 4920,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "History of money in Finland",
+     "Ancient kings of Finland"
+    ]
+   },
+   {
+    "id": 20,
+    "lang": "fi",
+    "rank": 22,
+    "ms": 3607,
+    "chunks": 50,
+    "top3": [
+     "Karelian language",
+     "Finnish volunteers in the Waffen-SS",
+     "HIM (Finnish band)"
+    ]
+   },
+   {
+    "id": 21,
+    "lang": "fi",
+    "rank": 42,
+    "ms": 3056,
+    "chunks": 50,
+    "top3": [
+     "Carl Axel Gottlund",
+     "Johan Richard Danielson-Kalmari",
+     "Julius Ailio"
+    ]
+   },
+   {
+    "id": 22,
+    "lang": "fi",
+    "rank": null,
+    "ms": 3572,
+    "chunks": 50,
+    "top3": [
+     "Finnish volunteers in the Waffen-SS",
+     "Greater Finland",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 23,
+    "lang": "fi",
+    "rank": 2,
+    "ms": 4802,
+    "chunks": 50,
+    "top3": [
+     "Jussi Niinistö",
+     "Mäntsälä rebellion",
+     "Urho Kekkonen"
+    ]
+   },
+   {
+    "id": 24,
+    "lang": "fi",
+    "rank": 21,
+    "ms": 4311,
+    "chunks": 50,
+    "top3": [
+     "Johan Richard Danielson-Kalmari",
+     "Suomen Joutsen",
+     "Ancient kings of Finland"
+    ]
+   },
+   {
+    "id": 25,
+    "lang": "fi",
+    "rank": 6,
+    "ms": 4210,
+    "chunks": 50,
+    "top3": [
+     "Patrikas",
+     "Finland under Swedish rule",
+     "History of Finland"
+    ]
+   },
+   {
+    "id": 26,
+    "lang": "fi",
+    "rank": null,
+    "ms": 3382,
+    "chunks": 50,
+    "top3": [
+     "Finnish Guards' Rifle Battalion",
+     "Kustaa Ahmala",
+     "Kustaa Jussila"
+    ]
+   },
+   {
+    "id": 27,
+    "lang": "fi",
+    "rank": 1,
+    "ms": 4022,
+    "chunks": 50,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "Peter the Great's Naval Fortress",
+     "Arvi Kalsta"
+    ]
+   },
+   {
+    "id": 28,
+    "lang": "fi",
+    "rank": 43,
+    "ms": 3526,
+    "chunks": 50,
+    "top3": [
+     "Greater Finland",
+     "Ryti–Ribbentrop Agreement",
+     "Teo Snellman"
+    ]
+   },
+   {
+    "id": 29,
+    "lang": "en",
+    "rank": 1,
+    "ms": 4598,
+    "chunks": 50,
+    "top3": [
+     "Urho Kekkonen",
+     "Timeline of Finnish history",
+     "Mauno Koivisto"
+    ]
+   },
+   {
+    "id": 30,
+    "lang": "en",
+    "rank": 29,
+    "ms": 3951,
+    "chunks": 50,
+    "top3": [
+     "Political history of Finland",
+     "Anders Wirenius",
+     "Background of the Winter War"
+    ]
+   },
+   {
+    "id": 31,
+    "lang": "sv",
+    "rank": 25,
+    "ms": 4300,
+    "chunks": 50,
+    "top3": [
+     "President of Finland",
+     "Political history of Finland",
+     "Lauri Kristian Relander"
+    ]
+   },
+   {
+    "id": 32,
+    "lang": "fi",
+    "rank": null,
+    "ms": 3794,
+    "chunks": 50,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "Winter War",
+     "Gunnar Lindqvist"
+    ]
+   },
+   {
+    "id": 33,
+    "lang": "fi",
+    "rank": 32,
+    "ms": 3687,
+    "chunks": 50,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "Winter War",
+     "Uuno Turhapuro – Suomen tasavallan herra presidentti"
+    ]
+   }
+  ],
+  "hybrid": [
+   {
+    "id": 1,
+    "lang": "en",
+    "rank": 1,
+    "ms": 732,
+    "chunks": 50,
+    "top3": [
+     "Finnish Declaration of Independence",
+     "Independence Day (Finland)",
+     "History of Finland (1917–present)"
+    ]
+   },
+   {
+    "id": 2,
+    "lang": "en",
+    "rank": 2,
+    "ms": 766,
+    "chunks": 50,
+    "top3": [
+     "Finnish prisoners of war in the Soviet Union",
+     "Winter War",
+     "Foreign support of Finland in the Winter War"
+    ]
+   },
+   {
+    "id": 3,
+    "lang": "en",
+    "rank": 11,
+    "ms": 1311,
+    "chunks": 50,
+    "top3": [
+     "Whites (Finland)",
+     "Battle of Rautu",
+     "Battle of Varkaus"
+    ]
+   },
+   {
+    "id": 4,
+    "lang": "en",
+    "rank": 1,
+    "ms": 1196,
+    "chunks": 50,
+    "top3": [
+     "Moscow Peace Treaty",
+     "Interim Peace",
+     "Moscow Armistice"
+    ]
+   },
+   {
+    "id": 5,
+    "lang": "en",
+    "rank": 3,
+    "ms": 735,
+    "chunks": 50,
+    "top3": [
+     "Karelian Isthmus",
+     "Winter War",
+     "Mannerheim Line"
+    ]
+   },
+   {
+    "id": 6,
+    "lang": "en",
+    "rank": 3,
+    "ms": 740,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "Monarchy of Finland",
+     "Grand Duchy of Finland"
+    ]
+   },
+   {
+    "id": 7,
+    "lang": "en",
+    "rank": 1,
+    "ms": 1142,
+    "chunks": 50,
+    "top3": [
+     "Great Wrath",
+     "History of Turku",
+     "Great Northern War"
+    ]
+   },
+   {
+    "id": 8,
+    "lang": "en",
+    "rank": 4,
+    "ms": 507,
+    "chunks": 50,
+    "top3": [
+     "Pohjalaisia (play)",
+     "Tavastian uprising",
+     "Provinces of Finland"
+    ]
+   },
+   {
+    "id": 9,
+    "lang": "sv",
+    "rank": null,
+    "ms": 549,
+    "chunks": 50,
+    "top3": [
+     "Eirik Hornborg",
+     "Battle of Ruona–Salmi",
+     "Lapland War"
+    ]
+   },
+   {
+    "id": 10,
+    "lang": "sv",
+    "rank": 4,
+    "ms": 589,
+    "chunks": 50,
+    "top3": [
+     "Eirik Hornborg",
+     "Johan Richard Danielson-Kalmari",
+     "Battle of Ruona–Salmi"
+    ]
+   },
+   {
+    "id": 11,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 623,
+    "chunks": 50,
+    "top3": [
+     "Treaty of Tartu (Finland–Russia)",
+     "Battle of Ruona–Salmi",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 12,
+    "lang": "sv",
+    "rank": 5,
+    "ms": 519,
+    "chunks": 50,
+    "top3": [
+     "Maria Tschetschulin",
+     "Runar Karlsson",
+     "Battle of Clontarf"
+    ]
+   },
+   {
+    "id": 13,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 681,
+    "chunks": 50,
+    "top3": [
+     "Finno-Soviet Treaty of 1948",
+     "Maamme",
+     "Eirik Hornborg"
+    ]
+   },
+   {
+    "id": 14,
+    "lang": "sv",
+    "rank": 5,
+    "ms": 794,
+    "chunks": 50,
+    "top3": [
+     "Battle of Ruona–Salmi",
+     "Battle of Koljonvirta",
+     "Johan Richard Danielson-Kalmari"
+    ]
+   },
+   {
+    "id": 15,
+    "lang": "sv",
+    "rank": null,
+    "ms": 505,
+    "chunks": 50,
+    "top3": [
+     "Eirik Hornborg",
+     "Battle of Ruona–Salmi",
+     "Maamme"
+    ]
+   },
+   {
+    "id": 16,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 511,
+    "chunks": 50,
+    "top3": [
+     "Great Fire of Turku",
+     "Torsten Thure Renvall",
+     "Kymmenegård County"
+    ]
+   },
+   {
+    "id": 17,
+    "lang": "sv",
+    "rank": null,
+    "ms": 539,
+    "chunks": 50,
+    "top3": [
+     "Maamme",
+     "Battle of Ruona–Salmi",
+     "Eirik Hornborg"
+    ]
+   },
+   {
+    "id": 18,
+    "lang": "fi",
+    "rank": 1,
+    "ms": 526,
+    "chunks": 50,
+    "top3": [
+     "Finlandization",
+     "Greater Finland",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 19,
+    "lang": "fi",
+    "rank": 8,
+    "ms": 481,
+    "chunks": 50,
+    "top3": [
+     "History of money in Finland",
+     "Johan Richard Danielson-Kalmari",
+     "Veltto Virtanen"
+    ]
+   },
+   {
+    "id": 20,
+    "lang": "fi",
+    "rank": 15,
+    "ms": 455,
+    "chunks": 50,
+    "top3": [
+     "Petter Forsström",
+     "Finnish volunteers in the Waffen-SS",
+     "Karelian language"
+    ]
+   },
+   {
+    "id": 21,
+    "lang": "fi",
+    "rank": 13,
+    "ms": 599,
+    "chunks": 50,
+    "top3": [
+     "Ernst Gustaf Palmén",
+     "Genocide of the Ingrian Finns",
+     "Senate of Finland"
+    ]
+   },
+   {
+    "id": 22,
+    "lang": "fi",
+    "rank": null,
+    "ms": 660,
+    "chunks": 50,
+    "top3": [
+     "Finnish volunteers in the Waffen-SS",
+     "Winter War",
+     "Greater Finland"
+    ]
+   },
+   {
+    "id": 23,
+    "lang": "fi",
+    "rank": 3,
+    "ms": 478,
+    "chunks": 50,
+    "top3": [
+     "Lapua Movement",
+     "Urho Kekkonen",
+     "Mäntsälä rebellion"
+    ]
+   },
+   {
+    "id": 24,
+    "lang": "fi",
+    "rank": 8,
+    "ms": 459,
+    "chunks": 50,
+    "top3": [
+     "Ernst Gustaf Palmén",
+     "Ryti–Ribbentrop Agreement",
+     "Jaakko Forsman"
+    ]
+   },
+   {
+    "id": 25,
+    "lang": "fi",
+    "rank": 2,
+    "ms": 579,
+    "chunks": 50,
+    "top3": [
+     "List of wars involving Sweden",
+     "Treaty of Nöteborg",
+     "Magnus Eriksson"
+    ]
+   },
+   {
+    "id": 26,
+    "lang": "fi",
+    "rank": null,
+    "ms": 514,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "Finnish Guards' Rifle Battalion",
+     "Battle of Raate Road"
+    ]
+   },
+   {
+    "id": 27,
+    "lang": "fi",
+    "rank": 1,
+    "ms": 541,
+    "chunks": 50,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "Finno-Soviet Treaty of 1948",
+     "Greater Finland"
+    ]
+   },
+   {
+    "id": 28,
+    "lang": "fi",
+    "rank": 23,
+    "ms": 571,
+    "chunks": 50,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "Teo Snellman",
+     "Sword Scabbard Declaration"
+    ]
+   },
+   {
+    "id": 29,
+    "lang": "en",
+    "rank": 4,
+    "ms": 686,
+    "chunks": 50,
+    "top3": [
+     "President of Finland",
+     "Kekkonen V cabinet",
+     "List of heads of state of Finland"
+    ]
+   },
+   {
+    "id": 30,
+    "lang": "en",
+    "rank": 25,
+    "ms": 707,
+    "chunks": 50,
+    "top3": [
+     "Senate of Finland",
+     "History of Finland",
+     "Pehr Evind Svinhufvud's first senate"
+    ]
+   },
+   {
+    "id": 31,
+    "lang": "sv",
+    "rank": 5,
+    "ms": 695,
+    "chunks": 50,
+    "top3": [
+     "President of Finland",
+     "Prime Minister of Finland",
+     "1940 Finnish presidential election"
+    ]
+   },
+   {
+    "id": 32,
+    "lang": "fi",
+    "rank": null,
+    "ms": 523,
+    "chunks": 50,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "Jussi Niinistö",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 33,
+    "lang": "fi",
+    "rank": 9,
+    "ms": 534,
+    "chunks": 50,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "Winter War",
+     "Eero Paloheimo"
+    ]
+   }
+  ],
+  "semantic": [
+   {
+    "id": 1,
+    "lang": "en",
+    "rank": 2,
+    "ms": 505,
+    "chunks": 50,
+    "top3": [
+     "Independence of Finland",
+     "Finnish Declaration of Independence",
+     "Independence Day (Finland)"
+    ]
+   },
+   {
+    "id": 2,
+    "lang": "en",
+    "rank": 1,
+    "ms": 503,
+    "chunks": 50,
+    "top3": [
+     "Winter War",
+     "Foreign support of Finland in the Winter War",
+     "Finland in World War II"
+    ]
+   },
+   {
+    "id": 3,
+    "lang": "en",
+    "rank": 2,
+    "ms": 467,
+    "chunks": 50,
+    "top3": [
+     "History of Finland (1917–present)",
+     "Finnish Civil War",
+     "Battle of Clontarf"
+    ]
+   },
+   {
+    "id": 4,
+    "lang": "en",
+    "rank": 1,
+    "ms": 447,
+    "chunks": 50,
+    "top3": [
+     "Moscow Peace Treaty",
+     "Winter War",
+     "Treaty of Teusina"
+    ]
+   },
+   {
+    "id": 5,
+    "lang": "en",
+    "rank": 14,
+    "ms": 480,
+    "chunks": 50,
+    "top3": [
+     "En resa i Finland",
+     "Sea Lapland",
+     "Ylitornio"
+    ]
+   },
+   {
+    "id": 6,
+    "lang": "en",
+    "rank": 10,
+    "ms": 422,
+    "chunks": 50,
+    "top3": [
+     "Maria Tschetschulin",
+     "Winter War",
+     "Independence of Finland"
+    ]
+   },
+   {
+    "id": 7,
+    "lang": "en",
+    "rank": 2,
+    "ms": 416,
+    "chunks": 50,
+    "top3": [
+     "Carl Gustaf Emil Mannerheim",
+     "Great Wrath",
+     "History of Turku"
+    ]
+   },
+   {
+    "id": 8,
+    "lang": "en",
+    "rank": 3,
+    "ms": 415,
+    "chunks": 50,
+    "top3": [
+     "Battle of Clontarf",
+     "Ard (plough)",
+     "Cudgel War"
+    ]
+   },
+   {
+    "id": 9,
+    "lang": "sv",
+    "rank": 20,
+    "ms": 416,
+    "chunks": 50,
+    "top3": [
+     "Battle of Vyborg Bay (1944)",
+     "Foreign support of Finland in the Winter War",
+     "Maria Tschetschulin"
+    ]
+   },
+   {
+    "id": 10,
+    "lang": "sv",
+    "rank": 14,
+    "ms": 390,
+    "chunks": 50,
+    "top3": [
+     "Battle of Vyborg Bay (1944)",
+     "Eirik Hornborg",
+     "Battle of Rovaniemi"
+    ]
+   },
+   {
+    "id": 11,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 448,
+    "chunks": 50,
+    "top3": [
+     "Treaty of Tartu (Finland–Russia)",
+     "Maria Tschetschulin",
+     "Kullervo Manner"
+    ]
+   },
+   {
+    "id": 12,
+    "lang": "sv",
+    "rank": 3,
+    "ms": 477,
+    "chunks": 50,
+    "top3": [
+     "Maria Tschetschulin",
+     "Battle of Clontarf",
+     "Åland Islands dispute"
+    ]
+   },
+   {
+    "id": 13,
+    "lang": "sv",
+    "rank": 2,
+    "ms": 563,
+    "chunks": 50,
+    "top3": [
+     "Maria Tschetschulin",
+     "Finno-Soviet Treaty of 1948",
+     "Paasikivi–Kekkonen doctrine"
+    ]
+   },
+   {
+    "id": 14,
+    "lang": "sv",
+    "rank": 4,
+    "ms": 522,
+    "chunks": 50,
+    "top3": [
+     "Battle of Ruona–Salmi",
+     "Battle of Siikajoki",
+     "List of wars involving Sweden"
+    ]
+   },
+   {
+    "id": 15,
+    "lang": "sv",
+    "rank": 27,
+    "ms": 518,
+    "chunks": 50,
+    "top3": [
+     "Maria Tschetschulin",
+     "Battle of Pyhäjoki",
+     "Arthur Hjelt"
+    ]
+   },
+   {
+    "id": 16,
+    "lang": "sv",
+    "rank": 1,
+    "ms": 517,
+    "chunks": 50,
+    "top3": [
+     "Great Fire of Turku",
+     "Maria Tschetschulin",
+     "Great Oulu fire of 1705"
+    ]
+   },
+   {
+    "id": 17,
+    "lang": "sv",
+    "rank": 40,
+    "ms": 520,
+    "chunks": 50,
+    "top3": [
+     "Hanko Naval Base",
+     "Enontekiö",
+     "Moscow Peace Treaty"
+    ]
+   },
+   {
+    "id": 18,
+    "lang": "fi",
+    "rank": 1,
+    "ms": 626,
+    "chunks": 50,
+    "top3": [
+     "Finlandization",
+     "Kullervo Manner",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 19,
+    "lang": "fi",
+    "rank": 3,
+    "ms": 467,
+    "chunks": 50,
+    "top3": [
+     "1990s Finnish banking crisis",
+     "Maria Tschetschulin",
+     "Early 1990s depression in Finland"
+    ]
+   },
+   {
+    "id": 20,
+    "lang": "fi",
+    "rank": 9,
+    "ms": 513,
+    "chunks": 50,
+    "top3": [
+     "Petter Forsström",
+     "Maria Tschetschulin",
+     "Battle of Vyborg Bay (1944)"
+    ]
+   },
+   {
+    "id": 21,
+    "lang": "fi",
+    "rank": 5,
+    "ms": 497,
+    "chunks": 50,
+    "top3": [
+     "Arthur Hjelt",
+     "Kullervo Manner",
+     "Karl Ferdinand Ignatius"
+    ]
+   },
+   {
+    "id": 22,
+    "lang": "fi",
+    "rank": 32,
+    "ms": 497,
+    "chunks": 50,
+    "top3": [
+     "Arthur Hjelt",
+     "Finnish volunteers in the Waffen-SS",
+     "Kullervo Manner"
+    ]
+   },
+   {
+    "id": 23,
+    "lang": "fi",
+    "rank": 23,
+    "ms": 518,
+    "chunks": 50,
+    "top3": [
+     "Sanna Sillanpää",
+     "Karl Ferdinand Ignatius",
+     "Front Soldier League"
+    ]
+   },
+   {
+    "id": 24,
+    "lang": "fi",
+    "rank": 9,
+    "ms": 521,
+    "chunks": 50,
+    "top3": [
+     "Johan Richard Danielson-Kalmari",
+     "Karl Ferdinand Ignatius",
+     "Kingdom of Finland (1918)"
+    ]
+   },
+   {
+    "id": 25,
+    "lang": "fi",
+    "rank": 3,
+    "ms": 449,
+    "chunks": 50,
+    "top3": [
+     "Finland under Swedish rule",
+     "List of wars involving Sweden",
+     "Treaty of Nöteborg"
+    ]
+   },
+   {
+    "id": 26,
+    "lang": "fi",
+    "rank": null,
+    "ms": 588,
+    "chunks": 50,
+    "top3": [
+     "Arthur Hjelt",
+     "Finland under Swedish rule",
+     "Maria Tschetschulin"
+    ]
+   },
+   {
+    "id": 27,
+    "lang": "fi",
+    "rank": 5,
+    "ms": 520,
+    "chunks": 50,
+    "top3": [
+     "Kullervo Manner",
+     "Battle of Vyborg Bay (1944)",
+     "Finnish volunteers in the Waffen-SS"
+    ]
+   },
+   {
+    "id": 28,
+    "lang": "fi",
+    "rank": 10,
+    "ms": 519,
+    "chunks": 50,
+    "top3": [
+     "Evacuation of Finnish Karelia",
+     "Battle of Petsamo",
+     "Karelia"
+    ]
+   },
+   {
+    "id": 29,
+    "lang": "en",
+    "rank": 2,
+    "ms": 693,
+    "chunks": 50,
+    "top3": [
+     "1956 Finnish presidential election",
+     "Urho Kekkonen",
+     "2012 Finnish presidential election"
+    ]
+   },
+   {
+    "id": 30,
+    "lang": "en",
+    "rank": 20,
+    "ms": 571,
+    "chunks": 50,
+    "top3": [
+     "Senate of Finland",
+     "Independence of Finland",
+     "Background of the Winter War"
+    ]
+   },
+   {
+    "id": 31,
+    "lang": "sv",
+    "rank": 30,
+    "ms": 576,
+    "chunks": 50,
+    "top3": [
+     "List of candidates in Finnish presidential elections",
+     "President of Finland",
+     "Timeline of Finnish history"
+    ]
+   },
+   {
+    "id": 32,
+    "lang": "fi",
+    "rank": null,
+    "ms": 496,
+    "chunks": 50,
+    "top3": [
+     "Finnish volunteers in the Waffen-SS",
+     "Ryti–Ribbentrop Agreement",
+     "Battle of Vyborg Bay (1944)"
+    ]
+   },
+   {
+    "id": 33,
+    "lang": "fi",
+    "rank": 4,
+    "ms": 607,
+    "chunks": 50,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "Mauno Koivisto",
+     "Alpo Rusi"
+    ]
+   }
+  ],
+  "fulltext": [
+   {
+    "id": 1,
+    "lang": "en",
+    "rank": 1,
+    "ms": 719,
+    "chunks": 50,
+    "top3": [
+     "Finnish Declaration of Independence",
+     "Finland at the 1912 Summer Olympics",
+     "Independence Day (Finland)"
+    ]
+   },
+   {
+    "id": 2,
+    "lang": "en",
+    "rank": 5,
+    "ms": 669,
+    "chunks": 50,
+    "top3": [
+     "Ryti I cabinet",
+     "Erich Rudorffer",
+     "Interim Peace"
+    ]
+   },
+   {
+    "id": 3,
+    "lang": "en",
+    "rank": 5,
+    "ms": 879,
+    "chunks": 50,
+    "top3": [
+     "Battle of Antrea",
+     "Battle of Tampere",
+     "Battle of Rautu"
+    ]
+   },
+   {
+    "id": 4,
+    "lang": "en",
+    "rank": 8,
+    "ms": 610,
+    "chunks": 50,
+    "top3": [
+     "Northern War of 1655–1660",
+     "Treaty of Paris (1814)",
+     "Treaty of Paris (1856)"
+    ]
+   },
+   {
+    "id": 5,
+    "lang": "en",
+    "rank": 8,
+    "ms": 507,
+    "chunks": 50,
+    "top3": [
+     "Karelian Proper language",
+     "Karelian language",
+     "Karelian Isthmus"
+    ]
+   },
+   {
+    "id": 6,
+    "lang": "en",
+    "rank": 5,
+    "ms": 642,
+    "chunks": 50,
+    "top3": [
+     "Rök runestone",
+     "Treaty of Paris (1856)",
+     "List of wars involving Sweden"
+    ]
+   },
+   {
+    "id": 7,
+    "lang": "en",
+    "rank": 10,
+    "ms": 679,
+    "chunks": 50,
+    "top3": [
+     "Eva Merthen",
+     "Finland under Swedish rule",
+     "Karelian National Movement"
+    ]
+   },
+   {
+    "id": 8,
+    "lang": "en",
+    "rank": 8,
+    "ms": 413,
+    "chunks": 50,
+    "top3": [
+     "Peasant",
+     "List of wars involving Sweden",
+     "East Karelian uprising"
+    ]
+   },
+   {
+    "id": 9,
+    "lang": "sv",
+    "rank": null,
+    "ms": 450,
+    "chunks": 50,
+    "top3": [
+     "Maamme",
+     "Battle of Ruona–Salmi",
+     "Hackzell cabinet"
+    ]
+   },
+   {
+    "id": 10,
+    "lang": "sv",
+    "rank": 34,
+    "ms": 414,
+    "chunks": 50,
+    "top3": [
+     "Paasikivi II cabinet",
+     "Sámi anthem",
+     "Paasikivi III cabinet"
+    ]
+   },
+   {
+    "id": 11,
+    "lang": "sv",
+    "rank": 25,
+    "ms": 383,
+    "chunks": 50,
+    "top3": [
+     "Vera Hjelt",
+     "Erich cabinet",
+     "Swedish Church Law 1686"
+    ]
+   },
+   {
+    "id": 12,
+    "lang": "sv",
+    "rank": null,
+    "ms": 279,
+    "chunks": 24,
+    "top3": [
+     "Runar Karlsson",
+     "Roger Jansson",
+     "Herzogin Cecilie"
+    ]
+   },
+   {
+    "id": 13,
+    "lang": "sv",
+    "rank": 5,
+    "ms": 310,
+    "chunks": 50,
+    "top3": [
+     "Maamme",
+     "Daniel Europaeus",
+     "Meänkieli"
+    ]
+   },
+   {
+    "id": 14,
+    "lang": "sv",
+    "rank": 5,
+    "ms": 493,
+    "chunks": 50,
+    "top3": [
+     "Battle of Ruona–Salmi",
+     "Battle of Koljonvirta",
+     "Karl Sverkersson"
+    ]
+   },
+   {
+    "id": 15,
+    "lang": "sv",
+    "rank": null,
+    "ms": 306,
+    "chunks": 50,
+    "top3": [
+     "Maamme",
+     "Erik Adolf von Willebrand",
+     "Military of the Grand Duchy of Finland"
+    ]
+   },
+   {
+    "id": 16,
+    "lang": "sv",
+    "rank": 9,
+    "ms": 373,
+    "chunks": 50,
+    "top3": [
+     "Åbo Underrättelser",
+     "Arvid Mörne",
+     "Stora Sjöfallet National Park"
+    ]
+   },
+   {
+    "id": 17,
+    "lang": "sv",
+    "rank": null,
+    "ms": 339,
+    "chunks": 50,
+    "top3": [
+     "History of Helsinki",
+     "Maamme",
+     "SS Helsingfors (1903)"
+    ]
+   },
+   {
+    "id": 18,
+    "lang": "fi",
+    "rank": 5,
+    "ms": 285,
+    "chunks": 24,
+    "top3": [
+     "Greater Finland",
+     "Jumalan teatteri",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 19,
+    "lang": "fi",
+    "rank": null,
+    "ms": 409,
+    "chunks": 50,
+    "top3": [
+     "Troms",
+     "Porsanger Municipality",
+     "Classics Illustrated"
+    ]
+   },
+   {
+    "id": 20,
+    "lang": "fi",
+    "rank": null,
+    "ms": 282,
+    "chunks": 10,
+    "top3": [
+     "Karelian language",
+     "Njet Molotoff",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 21,
+    "lang": "fi",
+    "rank": null,
+    "ms": 440,
+    "chunks": 50,
+    "top3": [
+     "Julius Ailio",
+     "Carl Axel Gottlund",
+     "Pyotr Bagration"
+    ]
+   },
+   {
+    "id": 22,
+    "lang": "fi",
+    "rank": null,
+    "ms": 260,
+    "chunks": 36,
+    "top3": [
+     "Greater Finland",
+     "Winter War",
+     "Kven language"
+    ]
+   },
+   {
+    "id": 23,
+    "lang": "fi",
+    "rank": null,
+    "ms": 408,
+    "chunks": 50,
+    "top3": [
+     "Sunila II cabinet",
+     "Kivimäki cabinet",
+     "Sword Scabbard Declaration"
+    ]
+   },
+   {
+    "id": 24,
+    "lang": "fi",
+    "rank": 23,
+    "ms": 437,
+    "chunks": 50,
+    "top3": [
+     "Meänkieli",
+     "2019 Finnish parliamentary election",
+     "Kaari Utrio"
+    ]
+   },
+   {
+    "id": 25,
+    "lang": "fi",
+    "rank": 5,
+    "ms": 557,
+    "chunks": 50,
+    "top3": [
+     "List of wars involving Sweden",
+     "Shlisselburg",
+     "Suomen kansan vanhat runot"
+    ]
+   },
+   {
+    "id": 26,
+    "lang": "fi",
+    "rank": null,
+    "ms": 300,
+    "chunks": 50,
+    "top3": [
+     "Greater Finland",
+     "Kustaa Vaasa (magazine)",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 27,
+    "lang": "fi",
+    "rank": 1,
+    "ms": 409,
+    "chunks": 50,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "Hackzell cabinet",
+     "2019 Finnish parliamentary election"
+    ]
+   },
+   {
+    "id": 28,
+    "lang": "fi",
+    "rank": null,
+    "ms": 281,
+    "chunks": 50,
+    "top3": [
+     "Greater Finland",
+     "Uusi Suomi",
+     "HIM (Finnish band)"
+    ]
+   },
+   {
+    "id": 29,
+    "lang": "en",
+    "rank": 21,
+    "ms": 485,
+    "chunks": 50,
+    "top3": [
+     "Sorsa III cabinet",
+     "List of heads of state of Finland",
+     "Koivisto II cabinet"
+    ]
+   },
+   {
+    "id": 30,
+    "lang": "en",
+    "rank": null,
+    "ms": 570,
+    "chunks": 50,
+    "top3": [
+     "Senate of Finland",
+     "Pehr Evind Svinhufvud's first senate",
+     "Juho Kusti Paasikivi's first senate"
+    ]
+   },
+   {
+    "id": 31,
+    "lang": "sv",
+    "rank": null,
+    "ms": 392,
+    "chunks": 50,
+    "top3": [
+     "Maamme",
+     "Helena Westermarck",
+     "Björneborgarnas marsch"
+    ]
+   },
+   {
+    "id": 32,
+    "lang": "fi",
+    "rank": null,
+    "ms": 285,
+    "chunks": 50,
+    "top3": [
+     "2019 Finnish parliamentary election",
+     "Karelian language",
+     "Jussi Niinistö"
+    ]
+   },
+   {
+    "id": 33,
+    "lang": "fi",
+    "rank": null,
+    "ms": 293,
+    "chunks": 44,
+    "top3": [
+     "Meänkieli",
+     "President of Finland",
+     "Driftwood theory"
+    ]
+   }
+  ]
+ },
+ "mcu_used_before": "n/a (see the portal's Monthly free tier banner)",
+ "mcu_used_after": "n/a (see the portal's Monthly free tier banner)"
+}
