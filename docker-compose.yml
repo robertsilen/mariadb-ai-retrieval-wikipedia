@@ -1,0 +1,13 @@
+# A local MariaDB for the baseline (baseline.py) and, if you like, the Text-to-SQL tables.
+# Port 3310, so it does not collide with a MariaDB already on 3306.
+services:
+  mariadb:
+    image: mariadb:lts
+    ports:
+      - "3310:3306"
+    environment:
+      MARIADB_ROOT_PASSWORD: wiki
+      MARIADB_DATABASE: wiki
+      MARIADB_USER: wiki
+      MARIADB_PASSWORD: wiki
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_uca1400_ai_ci"]

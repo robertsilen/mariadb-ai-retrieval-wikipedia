@@ -1,0 +1,34 @@
+id	lang	question	expected_title	expected_page_id	wikidata_id
+1	en	When did Finland declare its independence?	Finnish Declaration of Independence	588577	Q1994771
+2	en	Which war did Finland fight against the Soviet Union in the winter of 1939–1940?	Winter War	33924	Q134949
+3	en	The 1918 war between the Reds and the Whites in Finland	Finnish Civil War	11772	Q211855
+4	en	Which peace treaty ended the Winter War?	Moscow Peace Treaty	288706	Q695285
+5	en	Defensive line on the Karelian Isthmus named after the commander-in-chief	Mannerheim Line	384389	Q155093
+6	en	Finland as an autonomous part of the Russian Empire	Grand Duchy of Finland	637543	Q62633
+7	en	The Russian occupation of Finland during the Great Northern War	Great Wrath	1884563	Q2578587
+8	en	Peasant uprising in Ostrobothnia in the 1590s	Cudgel War	864603	Q974160
+9	sv	Kriget mellan Finland och Sovjetunionen 1941–1944	Continuation War	7712	Q122100
+10	sv	Kriget mot de tyska trupperna i Lappland 1944–1945	Lapland War	23371965	Q154940
+11	sv	Fredsavtalet mellan Finland och Sovjetryssland i Dorpat 1920	Treaty of Tartu (Finland–Russia)	7987533	Q620854
+12	sv	Tvisten om Ålands ställning i Nationernas förbund	Åland Islands dispute	706371	Q2599869
+13	sv	Avtalet om vänskap, samarbete och ömsesidigt bistånd med Sovjetunionen	Finno-Soviet Treaty of 1948	613541	Q1417787
+14	sv	Kriget då Sverige förlorade Finland till Ryssland 1808–1809	Finnish War	246174	Q736268
+15	sv	Det finska kavalleriet under trettioåriga kriget	Hakkapeliitta	1245091	Q1340672
+16	sv	Den stora branden i Åbo 1827	Great Fire of Turku	8312231	Q2989671
+17	sv	Området nära Helsingfors som arrenderades ut till Sovjetunionen efter kriget	Porkkala Naval Base	49098160	Q2618206
+18	fi	Mitä suomettuminen tarkoitti kylmän sodan aikana?	Finlandization	11732	Q823175
+19	fi	Suomen talouskriisi 1990-luvun alussa	Early 1990s depression in Finland	26208475	Q4118044
+20	fi	Karjalasta evakuoidut ihmiset sotien jälkeen	Evacuation of Finnish Karelia	7624539	Q2010630
+21	fi	Venäläistämisen ajat 1800-luvun lopulla ja 1900-luvun alussa	Russification of Finland	623236	Q2328052
+22	fi	Saksassa koulutetut suomalaiset vapaaehtoiset ensimmäisen maailmansodan aikana	Jäger Movement	254356	Q701803
+23	fi	Oikeistoradikaalien aseellinen kapinayritys vuonna 1932	Mäntsälä rebellion	353087	Q2441292
+24	fi	Keisarin julistus vuonna 1899, joka rajoitti Suomen autonomiaa	February Manifesto	69800441	Q1399398
+25	fi	Ruotsin ja Novgorodin välinen rauha vuonna 1323	Treaty of Nöteborg	523615	Q853685
+26	fi	Upseerien salaliitto Kustaa III:n Venäjän-sodan aikana	Anjala League	1567879	Q551350
+27	fi	Suomen ja Saksan välinen sopimus kesällä 1944	Ryti–Ribbentrop Agreement	1079538	Q476914
+28	fi	Toisen maailmansodan jälkeinen rauhansopimus, jossa Suomi menetti alueita	Paris Peace Treaties, 1947	243885	Q322943
+29	en	Who was the president of Finland from 1956 to 1982?	Urho Kekkonen	32048	Q179858
+30	en	Who led the Senate that declared Finland independent in 1917?	Pehr Evind Svinhufvud	164620	Q209439
+31	sv	Vem var Finlands första president?	Kaarlo Juho Ståhlberg	164619	Q214029
+32	fi	Kuka johti Suomen armeijaa talvisodassa ja jatkosodassa?	Carl Gustaf Emil Mannerheim	164614	Q152306
+33	fi	Sodan jälkeinen presidentti, joka loi uuden linjan suhteessa Neuvostoliittoon	Juho Kusti Paasikivi	164616	Q202171

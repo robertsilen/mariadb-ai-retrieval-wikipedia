@@ -1,0 +1,1197 @@
+{
+ "mariadb": "12.2.2",
+ "ef_search": 80,
+ "summary": {
+  "MariaDB Vector (bge-m3)": {
+   "all": {
+    "n": 33,
+    "hit@1": 0.42424242424242425,
+    "hit@5": 0.7575757575757576,
+    "hit@10": 0.8787878787878788,
+    "mrr": 0.5689704358822006
+   },
+   "en": {
+    "n": 10,
+    "hit@1": 0.2,
+    "hit@5": 0.6,
+    "hit@10": 0.7,
+    "mrr": 0.3754656862745098
+   },
+   "sv": {
+    "n": 10,
+    "hit@1": 0.6,
+    "hit@5": 0.9,
+    "hit@10": 0.9,
+    "mrr": 0.7076923076923076
+   },
+   "fi": {
+    "n": 13,
+    "hit@1": 0.46153846153846156,
+    "hit@5": 0.7692307692307693,
+    "hit@10": 1.0,
+    "mrr": 0.6111111111111112
+   },
+   "median_ms": 19.4
+  },
+  "MariaDB FULLTEXT": {
+   "all": {
+    "n": 33,
+    "hit@1": 0.09090909090909091,
+    "hit@5": 0.2727272727272727,
+    "hit@10": 0.42424242424242425,
+    "mrr": 0.1870319676842604
+   },
+   "en": {
+    "n": 10,
+    "hit@1": 0.2,
+    "hit@5": 0.3,
+    "hit@10": 0.7,
+    "mrr": 0.2907911898609573
+   },
+   "sv": {
+    "n": 10,
+    "hit@1": 0.1,
+    "hit@5": 0.2,
+    "hit@10": 0.3,
+    "mrr": 0.18520218228498075
+   },
+   "fi": {
+    "n": 13,
+    "hit@1": 0.0,
+    "hit@5": 0.3076923076923077,
+    "hit@10": 0.3076923076923077,
+    "mrr": 0.10862470862470862
+   },
+   "median_ms": 3.6
+  },
+  "MariaDB hybrid (RRF)": {
+   "all": {
+    "n": 33,
+    "hit@1": 0.30303030303030304,
+    "hit@5": 0.7272727272727273,
+    "hit@10": 0.8787878787878788,
+    "mrr": 0.4997951528653283
+   },
+   "en": {
+    "n": 10,
+    "hit@1": 0.2,
+    "hit@5": 0.8,
+    "hit@10": 0.9,
+    "mrr": 0.437989417989418
+   },
+   "sv": {
+    "n": 10,
+    "hit@1": 0.4,
+    "hit@5": 0.9,
+    "hit@10": 0.9,
+    "mrr": 0.5875
+   },
+   "fi": {
+    "n": 13,
+    "hit@1": 0.3076923076923077,
+    "hit@5": 0.5384615384615384,
+    "hit@10": 0.8461538461538461,
+    "mrr": 0.47987275882012725
+   },
+   "median_ms": 15.8
+  }
+ },
+ "median_embed_ms": 83,
+ "questions": {
+  "vector": [
+   {
+    "id": 1,
+    "lang": "en",
+    "ms": 22.1,
+    "rank": 2,
+    "top3": [
+     "Independence Day (Finland)",
+     "Finnish Declaration of Independence",
+     "Independence of Finland"
+    ]
+   },
+   {
+    "id": 2,
+    "lang": "en",
+    "ms": 16.1,
+    "rank": 3,
+    "top3": [
+     "Background of the Winter War",
+     "List of wars involving Finland",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 3,
+    "lang": "en",
+    "ms": 14.9,
+    "rank": null,
+    "top3": [
+     "Battle of Vilppula",
+     "Battle of Tampere",
+     "Battle of Syrjäntaka"
+    ]
+   },
+   {
+    "id": 4,
+    "lang": "en",
+    "ms": 13.4,
+    "rank": 1,
+    "top3": [
+     "Moscow Peace Treaty",
+     "Treaty of Frederiksborg",
+     "Treaty of Knäred"
+    ]
+   },
+   {
+    "id": 5,
+    "lang": "en",
+    "ms": 19.8,
+    "rank": 16,
+    "top3": [
+     "Karelian Front",
+     "Karelian Group",
+     "U-asema"
+    ]
+   },
+   {
+    "id": 6,
+    "lang": "en",
+    "ms": 19.8,
+    "rank": 5,
+    "top3": [
+     "Finnish Declaration of Independence",
+     "Monarchy of Finland",
+     "Independence of Finland"
+    ]
+   },
+   {
+    "id": 7,
+    "lang": "en",
+    "ms": 12.4,
+    "rank": 1,
+    "top3": [
+     "Great Wrath",
+     "Continuation War",
+     "Great Northern War"
+    ]
+   },
+   {
+    "id": 8,
+    "lang": "en",
+    "ms": 13.7,
+    "rank": 2,
+    "top3": [
+     "Pekka Vesainen",
+     "Cudgel War",
+     "Pohjalaisia (play)"
+    ]
+   },
+   {
+    "id": 9,
+    "lang": "sv",
+    "ms": 18.7,
+    "rank": 1,
+    "top3": [
+     "Continuation War",
+     "Battle of Porlampi",
+     "Finland in World War II"
+    ]
+   },
+   {
+    "id": 10,
+    "lang": "sv",
+    "ms": 15.8,
+    "rank": 1,
+    "top3": [
+     "Lapland War",
+     "Battle of Rovaniemi",
+     "Battle of Ilomantsi (1944)"
+    ]
+   },
+   {
+    "id": 11,
+    "lang": "sv",
+    "ms": 18.0,
+    "rank": 2,
+    "top3": [
+     "Moscow Peace Treaty",
+     "Treaty of Tartu (Finland–Russia)",
+     "Moscow Armistice"
+    ]
+   },
+   {
+    "id": 12,
+    "lang": "sv",
+    "ms": 18.9,
+    "rank": 1,
+    "top3": [
+     "Åland Islands dispute",
+     "1919 Ålandic status referendum",
+     "Consulate of Russia, Åland"
+    ]
+   },
+   {
+    "id": 13,
+    "lang": "sv",
+    "ms": 20.8,
+    "rank": 1,
+    "top3": [
+     "Finno-Soviet Treaty of 1948",
+     "Mauno Koivisto",
+     "Foreign support of Finland in the Winter War"
+    ]
+   },
+   {
+    "id": 14,
+    "lang": "sv",
+    "ms": 19.4,
+    "rank": 4,
+    "top3": [
+     "Battle of Lapua",
+     "Battle of Kauhajoki",
+     "Battle of Pyhäjoki"
+    ]
+   },
+   {
+    "id": 15,
+    "lang": "sv",
+    "ms": 15.0,
+    "rank": 1,
+    "top3": [
+     "Hakkapeliitta",
+     "Raising the Flag on the Three-Country Cairn",
+     "27th Jäger Battalion (Finland)"
+    ]
+   },
+   {
+    "id": 16,
+    "lang": "sv",
+    "ms": 21.0,
+    "rank": 1,
+    "top3": [
+     "Great Fire of Turku",
+     "Great Oulu fire of 1882",
+     "Great Oulu fire of 1705"
+    ]
+   },
+   {
+    "id": 17,
+    "lang": "sv",
+    "ms": 21.0,
+    "rank": 13,
+    "top3": [
+     "Moscow Armistice",
+     "Evacuation of Finnish Karelia",
+     "Hanko Naval Base"
+    ]
+   },
+   {
+    "id": 18,
+    "lang": "fi",
+    "ms": 21.3,
+    "rank": 2,
+    "top3": [
+     "Kola Peninsula",
+     "Finlandization",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 19,
+    "lang": "fi",
+    "ms": 21.1,
+    "rank": 1,
+    "top3": [
+     "Early 1990s depression in Finland",
+     "1990s Finnish banking crisis",
+     "Wärtsilä Marine"
+    ]
+   },
+   {
+    "id": 20,
+    "lang": "fi",
+    "ms": 21.3,
+    "rank": 1,
+    "top3": [
+     "Evacuation of Finnish Karelia",
+     "East Karelian concentration camps",
+     "Karelian question"
+    ]
+   },
+   {
+    "id": 21,
+    "lang": "fi",
+    "ms": 20.4,
+    "rank": 1,
+    "top3": [
+     "Russification of Finland",
+     "Alexander II of Russia",
+     "Kolsky Uyezd"
+    ]
+   },
+   {
+    "id": 22,
+    "lang": "fi",
+    "ms": 19.7,
+    "rank": 2,
+    "top3": [
+     "Swedish Volunteer Battalion",
+     "Jäger Movement",
+     "Swedish Volunteer Corps"
+    ]
+   },
+   {
+    "id": 23,
+    "lang": "fi",
+    "ms": 20.1,
+    "rank": 1,
+    "top3": [
+     "Mäntsälä rebellion",
+     "Weapons Cache Case",
+     "Lapua Movement"
+    ]
+   },
+   {
+    "id": 24,
+    "lang": "fi",
+    "ms": 20.6,
+    "rank": 8,
+    "top3": [
+     "Oathbreaker's flood",
+     "Red Declaration",
+     "Russification of Finland"
+    ]
+   },
+   {
+    "id": 25,
+    "lang": "fi",
+    "ms": 19.2,
+    "rank": 1,
+    "top3": [
+     "Treaty of Nöteborg",
+     "Treaty of Knäred",
+     "Russo-Swedish War (1554–1557)"
+    ]
+   },
+   {
+    "id": 26,
+    "lang": "fi",
+    "ms": 19.1,
+    "rank": 4,
+    "top3": [
+     "De la Gardie campaign",
+     "Alexander III of Russia",
+     "Alexander I of Russia"
+    ]
+   },
+   {
+    "id": 27,
+    "lang": "fi",
+    "ms": 18.7,
+    "rank": 8,
+    "top3": [
+     "Soviet–Finnish Non-Aggression Pact",
+     "Paris Peace Treaties, 1947",
+     "Moscow Armistice"
+    ]
+   },
+   {
+    "id": 28,
+    "lang": "fi",
+    "ms": 18.3,
+    "rank": 1,
+    "top3": [
+     "Paris Peace Treaties, 1947",
+     "Moscow Armistice",
+     "Evacuation of Finnish Karelia"
+    ]
+   },
+   {
+    "id": 29,
+    "lang": "en",
+    "ms": 23.9,
+    "rank": 17,
+    "top3": [
+     "1956 Finnish presidential election",
+     "1982 Finnish presidential election",
+     "List of candidates in Finnish presidential elections"
+    ]
+   },
+   {
+    "id": 30,
+    "lang": "en",
+    "ms": 17.0,
+    "rank": 10,
+    "top3": [
+     "Senate of Finland",
+     "Independence of Finland",
+     "Eemil Nestor Setälä"
+    ]
+   },
+   {
+    "id": 31,
+    "lang": "sv",
+    "ms": 11.5,
+    "rank": 4,
+    "top3": [
+     "List of heads of state of Finland",
+     "Timeline of Finnish history",
+     "President of Finland"
+    ]
+   },
+   {
+    "id": 32,
+    "lang": "fi",
+    "ms": 20.2,
+    "rank": 9,
+    "top3": [
+     "Continuation War",
+     "27th Jäger Battalion (Finland)",
+     "Armas-Eino Martola"
+    ]
+   },
+   {
+    "id": 33,
+    "lang": "fi",
+    "ms": 19.5,
+    "rank": 3,
+    "top3": [
+     "Paasikivi–Kekkonen doctrine",
+     "Mauno Koivisto",
+     "Juho Kusti Paasikivi"
+    ]
+   }
+  ],
+  "fulltext": [
+   {
+    "id": 1,
+    "lang": "en",
+    "ms": 14.7,
+    "rank": 5,
+    "top3": [
+     "Finland at the 1912 Summer Olympics",
+     "Foreign relations of Finland",
+     "Independence of Finland"
+    ]
+   },
+   {
+    "id": 2,
+    "lang": "en",
+    "ms": 18.6,
+    "rank": 1,
+    "top3": [
+     "Winter War",
+     "Continuation War",
+     "Finland at the 1912 Summer Olympics"
+    ]
+   },
+   {
+    "id": 3,
+    "lang": "en",
+    "ms": 17.2,
+    "rank": 1,
+    "top3": [
+     "Finnish Civil War",
+     "Battle of Tampere",
+     "Battle of Antrea"
+    ]
+   },
+   {
+    "id": 4,
+    "lang": "en",
+    "ms": 10.7,
+    "rank": 27,
+    "top3": [
+     "Winter War",
+     "Seven Years' War",
+     "Continuation War"
+    ]
+   },
+   {
+    "id": 5,
+    "lang": "en",
+    "ms": 12.5,
+    "rank": 6,
+    "top3": [
+     "Winter War",
+     "Karelian Isthmus",
+     "Karelian language"
+    ]
+   },
+   {
+    "id": 6,
+    "lang": "en",
+    "ms": 14.4,
+    "rank": 10,
+    "top3": [
+     "Anti-Russian sentiment",
+     "List of wars involving Sweden",
+     "Finnish Civil War"
+    ]
+   },
+   {
+    "id": 7,
+    "lang": "en",
+    "ms": 15.6,
+    "rank": 43,
+    "top3": [
+     "Anti-Russian sentiment",
+     "Seven Years' War",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 8,
+    "lang": "en",
+    "ms": 2.3,
+    "rank": 7,
+    "top3": [
+     "Peasant",
+     "List of wars involving Sweden",
+     "Kronstadt rebellion"
+    ]
+   },
+   {
+    "id": 9,
+    "lang": "sv",
+    "ms": 16.2,
+    "rank": 2,
+    "top3": [
+     "Erich Rudorffer",
+     "Continuation War",
+     "Eirik Hornborg"
+    ]
+   },
+   {
+    "id": 10,
+    "lang": "sv",
+    "ms": 5.0,
+    "rank": 8,
+    "top3": [
+     "Erich Rudorffer",
+     "List of former municipalities of Finland",
+     "Sámi anthem"
+    ]
+   },
+   {
+    "id": 11,
+    "lang": "sv",
+    "ms": 15.8,
+    "rank": 41,
+    "top3": [
+     "Livonian War",
+     "Maamme",
+     "Georg August Wallin"
+    ]
+   },
+   {
+    "id": 12,
+    "lang": "sv",
+    "ms": 0.6,
+    "rank": null,
+    "top3": [
+     "Runar Karlsson",
+     "Roger Jansson",
+     "Provinces of Finland"
+    ]
+   },
+   {
+    "id": 13,
+    "lang": "sv",
+    "ms": 1.8,
+    "rank": 15,
+    "top3": [
+     "Maamme",
+     "Daniel Europaeus",
+     "Carl Axel Gottlund"
+    ]
+   },
+   {
+    "id": 14,
+    "lang": "sv",
+    "ms": 14.5,
+    "rank": 1,
+    "top3": [
+     "Finnish War",
+     "Battle of Ruona–Salmi",
+     "Battle of Koljonvirta"
+    ]
+   },
+   {
+    "id": 15,
+    "lang": "sv",
+    "ms": 6.8,
+    "rank": null,
+    "top3": [
+     "Maamme",
+     "Erik Adolf von Willebrand",
+     "Military of the Grand Duchy of Finland"
+    ]
+   },
+   {
+    "id": 16,
+    "lang": "sv",
+    "ms": 2.4,
+    "rank": 12,
+    "top3": [
+     "Finland at the 1912 Summer Olympics",
+     "Bertel Gripenberg",
+     "Stora Sjöfallet National Park"
+    ]
+   },
+   {
+    "id": 17,
+    "lang": "sv",
+    "ms": 1.6,
+    "rank": null,
+    "top3": [
+     "Maamme",
+     "Georg August Wallin",
+     "Edith Södergran"
+    ]
+   },
+   {
+    "id": 18,
+    "lang": "fi",
+    "ms": 0.6,
+    "rank": 5,
+    "top3": [
+     "Winter War",
+     "Greater Finland",
+     "Meänkieli"
+    ]
+   },
+   {
+    "id": 19,
+    "lang": "fi",
+    "ms": 3.7,
+    "rank": null,
+    "top3": [
+     "Suomen Joutsen",
+     "Classics Illustrated",
+     "Military of the Grand Duchy of Finland"
+    ]
+   },
+   {
+    "id": 20,
+    "lang": "fi",
+    "ms": 0.5,
+    "rank": null,
+    "top3": [
+     "Karelian language",
+     "Njet Molotoff",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 21,
+    "lang": "fi",
+    "ms": 2.5,
+    "rank": null,
+    "top3": [
+     "Provincial Governors of Finland",
+     "Pyotr Bagration",
+     "Julius Ailio"
+    ]
+   },
+   {
+    "id": 22,
+    "lang": "fi",
+    "ms": 0.8,
+    "rank": null,
+    "top3": [
+     "Greater Finland",
+     "Finnish volunteers in the Waffen-SS",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 23,
+    "lang": "fi",
+    "ms": 1.6,
+    "rank": 22,
+    "top3": [
+     "Sunila II cabinet",
+     "Kivimäki cabinet",
+     "Sword Scabbard Declaration"
+    ]
+   },
+   {
+    "id": 24,
+    "lang": "fi",
+    "ms": 3.0,
+    "rank": 2,
+    "top3": [
+     "Suomen Joutsen",
+     "February Manifesto",
+     "Military of the Grand Duchy of Finland"
+    ]
+   },
+   {
+    "id": 25,
+    "lang": "fi",
+    "ms": 0.9,
+    "rank": 3,
+    "top3": [
+     "List of wars involving Sweden",
+     "Shlisselburg",
+     "Treaty of Nöteborg"
+    ]
+   },
+   {
+    "id": 26,
+    "lang": "fi",
+    "ms": 3.6,
+    "rank": null,
+    "top3": [
+     "Rollo",
+     "Winter War",
+     "Alexander III of Russia"
+    ]
+   },
+   {
+    "id": 27,
+    "lang": "fi",
+    "ms": 4.8,
+    "rank": 3,
+    "top3": [
+     "Suomen Joutsen",
+     "Erich Rudorffer",
+     "Ryti–Ribbentrop Agreement"
+    ]
+   },
+   {
+    "id": 28,
+    "lang": "fi",
+    "ms": 1.6,
+    "rank": null,
+    "top3": [
+     "Greater Finland",
+     "Uusi Suomi",
+     "HIM (Finnish band)"
+    ]
+   },
+   {
+    "id": 29,
+    "lang": "en",
+    "ms": 14.5,
+    "rank": 6,
+    "top3": [
+     "List of prime ministers of Finland",
+     "List of international presidential trips made by Sauli Niinistö",
+     "President of Finland"
+    ]
+   },
+   {
+    "id": 30,
+    "lang": "en",
+    "ms": 13.8,
+    "rank": 14,
+    "top3": [
+     "Finnish Civil War",
+     "February Manifesto",
+     "History of Finland"
+    ]
+   },
+   {
+    "id": 31,
+    "lang": "sv",
+    "ms": 3.0,
+    "rank": 19,
+    "top3": [
+     "Maamme",
+     "President of Finland",
+     "List of international presidential trips made by Sauli Niinistö"
+    ]
+   },
+   {
+    "id": 32,
+    "lang": "fi",
+    "ms": 2.2,
+    "rank": null,
+    "top3": [
+     "Suomen Joutsen",
+     "Winter War",
+     "Sielun Veljet"
+    ]
+   },
+   {
+    "id": 33,
+    "lang": "fi",
+    "ms": 0.8,
+    "rank": null,
+    "top3": [
+     "Meänkieli",
+     "Winter War",
+     "President of Finland"
+    ]
+   }
+  ],
+  "hybrid": [
+   {
+    "id": 1,
+    "lang": "en",
+    "ms": 22.8,
+    "rank": 2,
+    "top3": [
+     "Independence of Finland",
+     "Finnish Declaration of Independence",
+     "Independence Day (Finland)"
+    ]
+   },
+   {
+    "id": 2,
+    "lang": "en",
+    "ms": 19.9,
+    "rank": 1,
+    "top3": [
+     "Winter War",
+     "Background of the Winter War",
+     "Finland in World War II"
+    ]
+   },
+   {
+    "id": 3,
+    "lang": "en",
+    "ms": 24.1,
+    "rank": 27,
+    "top3": [
+     "Battle of Tampere",
+     "Battle of Vilppula",
+     "Battle of Antrea"
+    ]
+   },
+   {
+    "id": 4,
+    "lang": "en",
+    "ms": 13.4,
+    "rank": 2,
+    "top3": [
+     "Winter War",
+     "Moscow Peace Treaty",
+     "Treaty of Paris (1856)"
+    ]
+   },
+   {
+    "id": 5,
+    "lang": "en",
+    "ms": 19.3,
+    "rank": 4,
+    "top3": [
+     "Karelian Isthmus",
+     "Vyborg–Petrozavodsk offensive",
+     "Republic of Karelia"
+    ]
+   },
+   {
+    "id": 6,
+    "lang": "en",
+    "ms": 15.8,
+    "rank": 1,
+    "top3": [
+     "Grand Duchy of Finland",
+     "History of Finland",
+     "Russification of Finland"
+    ]
+   },
+   {
+    "id": 7,
+    "lang": "en",
+    "ms": 21.3,
+    "rank": 5,
+    "top3": [
+     "Continuation War",
+     "Great Northern War",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 8,
+    "lang": "en",
+    "ms": 7.5,
+    "rank": 2,
+    "top3": [
+     "Kronstadt rebellion",
+     "Cudgel War",
+     "East Karelian uprising"
+    ]
+   },
+   {
+    "id": 9,
+    "lang": "sv",
+    "ms": 14.8,
+    "rank": 1,
+    "top3": [
+     "Continuation War",
+     "Finland in World War II",
+     "Baltic Sea campaigns (1939–1945)"
+    ]
+   },
+   {
+    "id": 10,
+    "lang": "sv",
+    "ms": 11.6,
+    "rank": 1,
+    "top3": [
+     "Lapland War",
+     "Continuation War",
+     "Baltic Sea campaigns (1939–1945)"
+    ]
+   },
+   {
+    "id": 11,
+    "lang": "sv",
+    "ms": 15.8,
+    "rank": 2,
+    "top3": [
+     "Erich cabinet",
+     "Treaty of Tartu (Finland–Russia)",
+     "Estonia–Finland relations"
+    ]
+   },
+   {
+    "id": 12,
+    "lang": "sv",
+    "ms": 17.7,
+    "rank": 4,
+    "top3": [
+     "Background of the Winter War",
+     "Runar Karlsson",
+     "Province of Åland"
+    ]
+   },
+   {
+    "id": 13,
+    "lang": "sv",
+    "ms": 16.3,
+    "rank": 1,
+    "top3": [
+     "Finno-Soviet Treaty of 1948",
+     "Maamme",
+     "Mauno Koivisto"
+    ]
+   },
+   {
+    "id": 14,
+    "lang": "sv",
+    "ms": 16.0,
+    "rank": 1,
+    "top3": [
+     "Finnish War",
+     "Battle of Ruona–Salmi",
+     "Battle of Koljonvirta"
+    ]
+   },
+   {
+    "id": 15,
+    "lang": "sv",
+    "ms": 11.6,
+    "rank": 4,
+    "top3": [
+     "Military of the Grand Duchy of Finland",
+     "Finnish Guards' Rifle Battalion",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 16,
+    "lang": "sv",
+    "ms": 18.0,
+    "rank": 2,
+    "top3": [
+     "Åbo Bloodbath",
+     "Great Fire of Turku",
+     "Witch trials in Sweden"
+    ]
+   },
+   {
+    "id": 17,
+    "lang": "sv",
+    "ms": 16.4,
+    "rank": 24,
+    "top3": [
+     "List of former municipalities of Finland",
+     "Moscow Armistice",
+     "Maamme"
+    ]
+   },
+   {
+    "id": 18,
+    "lang": "fi",
+    "ms": 9.2,
+    "rank": 2,
+    "top3": [
+     "Winter War",
+     "Finlandization",
+     "Kola Peninsula"
+    ]
+   },
+   {
+    "id": 19,
+    "lang": "fi",
+    "ms": 16.1,
+    "rank": 6,
+    "top3": [
+     "Holkeri cabinet",
+     "Tarja Halonen",
+     "Political history of Finland"
+    ]
+   },
+   {
+    "id": 20,
+    "lang": "fi",
+    "ms": 15.9,
+    "rank": 2,
+    "top3": [
+     "Karelian language",
+     "Evacuation of Finnish Karelia",
+     "East Karelian concentration camps"
+    ]
+   },
+   {
+    "id": 21,
+    "lang": "fi",
+    "ms": 10.2,
+    "rank": 6,
+    "top3": [
+     "History of Finland",
+     "Alexander I of Russia",
+     "Voknavolok"
+    ]
+   },
+   {
+    "id": 22,
+    "lang": "fi",
+    "ms": 12.5,
+    "rank": 7,
+    "top3": [
+     "Finnish volunteers in the Waffen-SS",
+     "Hans Feige",
+     "Hans-Jürgen Stumpff"
+    ]
+   },
+   {
+    "id": 23,
+    "lang": "fi",
+    "ms": 9.9,
+    "rank": 1,
+    "top3": [
+     "Mäntsälä rebellion",
+     "Lapua Movement",
+     "Pehr Evind Svinhufvud"
+    ]
+   },
+   {
+    "id": 24,
+    "lang": "fi",
+    "ms": 17.0,
+    "rank": 2,
+    "top3": [
+     "Oathbreaker's flood",
+     "February Manifesto",
+     "Red Declaration"
+    ]
+   },
+   {
+    "id": 25,
+    "lang": "fi",
+    "ms": 9.1,
+    "rank": 1,
+    "top3": [
+     "Treaty of Nöteborg",
+     "Magnus Eriksson",
+     "List of wars involving Sweden"
+    ]
+   },
+   {
+    "id": 26,
+    "lang": "fi",
+    "ms": 10.9,
+    "rank": 15,
+    "top3": [
+     "Alexander III of Russia",
+     "Gustav III",
+     "Winter War"
+    ]
+   },
+   {
+    "id": 27,
+    "lang": "fi",
+    "ms": 11.3,
+    "rank": 1,
+    "top3": [
+     "Ryti–Ribbentrop Agreement",
+     "Continuation War",
+     "Finno-Soviet Treaty of 1948"
+    ]
+   },
+   {
+    "id": 28,
+    "lang": "fi",
+    "ms": 10.0,
+    "rank": 1,
+    "top3": [
+     "Paris Peace Treaties, 1947",
+     "Greater Finland",
+     "Moscow Armistice"
+    ]
+   },
+   {
+    "id": 29,
+    "lang": "en",
+    "ms": 21.8,
+    "rank": 4,
+    "top3": [
+     "List of prime ministers of Finland",
+     "List of heads of state of Finland",
+     "List of candidates in Finnish presidential elections"
+    ]
+   },
+   {
+    "id": 30,
+    "lang": "en",
+    "ms": 20.3,
+    "rank": 7,
+    "top3": [
+     "Senate of Finland",
+     "Independence of Finland",
+     "Finnish Declaration of Independence"
+    ]
+   },
+   {
+    "id": 31,
+    "lang": "sv",
+    "ms": 9.0,
+    "rank": 3,
+    "top3": [
+     "President of Finland",
+     "List of heads of state of Finland",
+     "Kaarlo Juho Ståhlberg"
+    ]
+   },
+   {
+    "id": 32,
+    "lang": "fi",
+    "ms": 16.2,
+    "rank": 19,
+    "top3": [
+     "Winter War",
+     "Finnish Guards' Rifle Battalion",
+     "Ryti–Ribbentrop Agreement"
+    ]
+   },
+   {
+    "id": 33,
+    "lang": "fi",
+    "ms": 9.3,
+    "rank": 7,
+    "top3": [
+     "Mauno Koivisto",
+     "Winter War",
+     "Pehr Evind Svinhufvud"
+    ]
+   }
+  ]
+ }
+}

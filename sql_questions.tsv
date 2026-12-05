@@ -1,0 +1,15 @@
+id	question	gold_sql	follow_up_of
+1	How many articles are there in each language?	SELECT lang, COUNT(*) FROM article GROUP BY lang	
+2	How many Finnish articles also have an English version?	SELECT COUNT(*) FROM article fi WHERE fi.lang = 'fi' AND EXISTS (SELECT 1 FROM article en WHERE en.lang = 'en' AND en.wikidata_id = fi.wikidata_id)	
+3	How many Finnish articles have neither a Swedish nor an English version?	SELECT COUNT(*) FROM article fi WHERE fi.lang = 'fi' AND NOT EXISTS (SELECT 1 FROM article o WHERE o.lang IN ('sv', 'en') AND o.wikidata_id = fi.wikidata_id)	
+4	What is the English title of the Finnish article Talvisota?	SELECT en.title FROM article fi JOIN article en ON en.lang = 'en' AND en.wikidata_id = fi.wikidata_id WHERE fi.lang = 'fi' AND fi.title = 'Talvisota'	
+5	Which are the 5 longest English articles?	SELECT title FROM article WHERE lang = 'en' ORDER BY text_chars DESC LIMIT 5	
+6	What is the average article length in characters in each language?	SELECT lang, AVG(text_chars) FROM article GROUP BY lang	
+7	How many articles in each language were last modified in 2025?	SELECT lang, COUNT(*) FROM article WHERE YEAR(date_modified) = 2025 GROUP BY lang	
+8	Which 5 categories have the most articles?	SELECT category, COUNT(*) AS n FROM article_category GROUP BY category ORDER BY n DESC LIMIT 5	
+9	Which categories is the Finnish article Moskovan rauhansopimus (1940) in?	SELECT c.category FROM article a JOIN article_category c ON c.page_id = a.page_id WHERE a.lang = 'fi' AND a.title = 'Moskovan rauhansopimus (1940)'	
+10	What are the direct subcategories of the category Talvisota?	SELECT child FROM category_link WHERE parent = 'Talvisota'	
+11	How many Finnish articles are in the category Talvisota or any of its subcategories, at any depth?	WITH RECURSIVE tree AS (SELECT CAST('Talvisota' AS VARCHAR(255)) AS category UNION SELECT l.child FROM category_link l JOIN tree t ON l.parent = t.category) SELECT COUNT(DISTINCT c.page_id) FROM article_category c JOIN tree t ON c.category = t.category	
+12	How many Finnish articles are in the category Suomalaiset senaattorit?	SELECT COUNT(*) FROM article_category WHERE category = 'Suomalaiset senaattorit'	
+13	How many of them have an English version?	SELECT COUNT(*) FROM article_category c JOIN article fi ON fi.lang = 'fi' AND fi.page_id = c.page_id WHERE c.category = 'Suomalaiset senaattorit' AND EXISTS (SELECT 1 FROM article en WHERE en.lang = 'en' AND en.wikidata_id = fi.wikidata_id)	12
+14	Which English article was modified most recently?	SELECT title FROM article WHERE lang = 'en' ORDER BY date_modified DESC LIMIT 1	
