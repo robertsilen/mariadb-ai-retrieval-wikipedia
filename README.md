@@ -73,35 +73,41 @@ The first command writes one file per article, 5,254 in all, to `data/markdown/`
 
 ### 3. Create the knowledge base in the portal
 
-Everything in this step happens in the [MariaDB Cloud portal](https://app.skysql.com). It takes about 15 minutes, most of it waiting.
+Everything in this step happens in the [MariaDB Cloud portal](https://app.skysql.com). The screenshots are from a new account.
 
-**3.1 A database for the vectors.** The knowledge base stores its chunks and vectors in a MariaDB Cloud database of yours: MariaDB 11.8 or newer, in the same region. On the **Dashboard**, click **Create New Service** and choose a **Serverless** service on AWS in `us-east-1`. Wait until it says *Healthy*. (Or skip this, and pick *Auto-provision new service* in the form below.)
+**3.1 Start in the portal.** A new account opens on **Provision Cloud Database**. You don't need to make a database here: the knowledge base can make its own in 3.3. Note the banner at the top: each month, the free tier includes 10 MCU-hours of Serverless databases and 100 MCU of AI services.
 
-![The MariaDB Cloud Dashboard with one Serverless service in us-east-1. Create New Service and AI Retrieval in the left menu are marked.](images/mariadb-cloud-services.png)
+![A new MariaDB Cloud account on the Provision Cloud Database page. The free tier banner (Serverless 0 / 10 MCU-h, AI Services 0 / 100 MCU) and AI Retrieval in the left menu are marked.](images/mariadb-cloud-new-account.png)
 
-**3.2 Open AI Retrieval.** Click **AI Retrieval** in the left menu (under *AI & Automation*), then **Create Knowledge Base**.
+**3.2 Open AI Retrieval.** Click **AI Retrieval** in the left menu (under *AI & Automation*). The first time, it offers the two kinds of knowledge base. Click **Create Document Knowledge Base**.
+
+![The AI Retrieval page before any knowledge base exists: Create your first knowledge base, with Document Knowledge Base and Database Knowledge Base. Create Document Knowledge Base is marked.](images/mariadb-cloud-first-knowledge-base.png)
 
 **3.3 Fill in the form.**
 
-![The Create Knowledge Base form: Document Knowledge Base, AWS, Northern Virginia (us-east-1), Use existing service](images/mariadb-cloud-create-knowledge-base.png)
+![The Create Knowledge Base form: Document Knowledge Base, name Wikipedia Test, AWS, Northern Virginia (us-east-1). Auto-provision new service is marked.](images/mariadb-cloud-create-knowledge-base.png)
 
 | Setting | Choose | What it means |
 |---|---|---|
 | Type | **Document Knowledge Base** | Files, not tables |
 | Name, description | Anything | We used *Wikipedia S en (multilingual)* |
-| Cloud Provider & Region | **AWS**, **Northern Virginia (us-east-1)** | Where it runs. Document knowledge bases also run in London, Frankfurt and Singapore. The database from 3.1 must be in the same region. |
-| Vector Store Configuration | **Use existing service** → the service from 3.1 | Where the chunks and vectors are stored |
+| Cloud Provider & Region | **AWS**, **Northern Virginia (us-east-1)** | Where it runs. Document knowledge bases also run in London, Frankfurt and Singapore. |
+| Vector Store Configuration | **Auto-provision new service** | Makes a MariaDB Cloud database in the same region, to store the chunks and vectors. If you already have one there (MariaDB 11.8 or newer), you can pick *Use existing service* instead. |
 | Embedding model (scroll down) | **Cohere Embed 3 Multilingual** | Turns text into vectors. **Not the default:** the form preselects Cohere Embed 3 English. It can't be changed later, and only Multilingual lets Finnish and Swedish questions find English text. The region also offers Cohere Embed 4 and Gemini Embedding 2, which we didn't test. |
 | Generation model | **Claude Sonnet 5** | Writes the answers. Claude Opus 5, Claude Fable 5.1 and Gemini 3.8 Flash are also offered. |
 | Reranker | **On** (the default) | Sorts the best chunks again. Each question can still turn it off, and our scripts test both. |
 
 Click **Create Knowledge Base**. The price next to the button is $0.125 per MCU, after the free 100 MCU a month.
 
-**3.4 Wait for Ready.** The knowledge base appears as a card on the AI Retrieval page. After a few minutes its status turns **Ready**.
+**3.4 Wait for Ready.** The knowledge base opens on its own page. It says *Provisioning* for a few minutes, then **Ready**.
 
-![The Knowledge Bases page with the card for Wikipedia S en (multilingual): Ready, 5,254 documents, 20,903 chunks, 68.75 MCU this month, vector store my-service-8ira. The Create Knowledge Base button and the MCU figure are marked.](images/mariadb-cloud-knowledge-bases.png)
+![The new knowledge base Wikipedia Test while it is being provisioned: vector store my-service-hofd, LLM Claude Sonnet 5, reranker enabled, 0 documents. The embedding model, Cohere Embed 3 English, is marked.](images/mariadb-cloud-knowledge-base-provisioning.png)
 
-The card counts documents and chunks as they come in, and **MCU this month** shows what the knowledge base has cost so far. This screenshot is from after the whole test.
+Check the **Configuration** box. This screenshot shows the trap from 3.3: the embedding model is *Cohere Embed 3 English*, the default. Yours should say Multilingual. If it doesn't, delete the knowledge base and make a new one, because the embedding can't be changed. The page also has **Upload Documents**, the portal's own upload (5 files at a time), and **Add Datasource**, to sync from an S3 or Google Cloud Storage bucket. We upload through the API instead, in step 5.
+
+The vector store is an ordinary MariaDB Cloud database, so it also shows up on the **Dashboard**. Here is ours:
+
+![The MariaDB Cloud Dashboard with the vector store my-service-8ira: Healthy, MariaDB Serverless, us-east-1. Its name is marked.](images/mariadb-cloud-services.png)
 
 ### 4. Make an API key
 
@@ -127,11 +133,15 @@ python status.py --wait
 
 `upload.py` sends 100 files at a time, which is the API's limit. The portal takes only 5. It asks for **Basic** parsing, which is enough for Markdown and costs an eighth of the default Layout-aware parser. It cuts the text into chunks of up to 350 tokens, the most the Cohere models take. It remembers what it has sent, so you can run it again safely.
 
-`status.py --wait` shows how many documents are ready, and estimates the cost from the pages and the text. The pilot came to 977 pages, about 6 MCU. All 5,254 articles came to 9,885 pages and 20,903 chunks, and were ready within 20 minutes. The API doesn't report MCU: the real figure is **MCU this month** on the card.
+`status.py --wait` shows how many documents are ready, and estimates the cost from the pages and the text. The pilot came to 977 pages, about 6 MCU. All 5,254 articles came to 9,885 pages and 20,903 chunks, and were ready within 20 minutes.
+
+The API doesn't report MCU. The real figure is **MCU this month** on the knowledge base's card on the AI Retrieval page. This is ours after the whole test:
+
+![The Knowledge Bases page with the card for Wikipedia S en (multilingual): Ready, 5,254 documents, 20,903 chunks, 68.75 MCU this month, vector store my-service-8ira. The MCU figure and the Test button are marked.](images/mariadb-cloud-knowledge-bases.png)
 
 ### 6. Ask a question
 
-**In the portal:** click **Test** on the card, and type a question.
+**In the portal:** click **Test** on the card (marked in the screenshot above), and type a question.
 
 **With the API:** `python common.py` prints `KB=...` and `ENDPOINT=...` for your knowledge base. Set them in your shell, along with the key:
 
@@ -291,7 +301,7 @@ The knowledge base card showed **68.75 MCU** after the whole test: the pilot, th
 
 The figure comes in late and in steps: right after the test the card showed 59.22 MCU, only the parsing, and half an hour later 68.75.
 
-The vector store is a normal MariaDB Cloud service, billed separately from AI Retrieval.
+The vector store is a normal MariaDB Cloud database, billed separately from AI Retrieval. The free tier also covers 10 MCU-hours of Serverless databases a month.
 
 ## Text-to-SQL (not tested yet)
 
@@ -299,7 +309,7 @@ Everything is ready for a database knowledge base, but it hasn't been run. It wo
 
 The test: the article list and category tree of dataset S (29,460 articles in Finnish, Swedish and English) go into a MariaDB Cloud database, and the knowledge base gets 14 questions. Each question has a hand-written SQL query, so the rows it returns can be checked. One question is a follow-up in the same session.
 
-1. Run `python get_data.py --all`. Put the connection details of a MariaDB Cloud service (the one from step 3.1 will do) in `.env` as `SQL_DB_HOST`, `SQL_DB_PORT`, `SQL_DB_USER` and `SQL_DB_PASSWORD`. Then load the tables:
+1. Run `python get_data.py --all`. Put the connection details of a MariaDB Cloud service (the vector store database from step 3 will do) in `.env` as `SQL_DB_HOST`, `SQL_DB_PORT`, `SQL_DB_USER` and `SQL_DB_PASSWORD`. Then load the tables:
 
    ```bash
    python sql_load.py
@@ -319,7 +329,7 @@ The test: the article list and category tree of dataset S (29,460 articles in Fi
 
 ## Clean up
 
-Delete the knowledge base in the portal, and then the vector store service. Deleting a knowledge base does not delete the chunks in its vector store.
+Delete the knowledge base in the portal, and then the vector store database on the **Dashboard**. Deleting a knowledge base does not delete the chunks in its vector store.
 
 ## Notes for developers
 
