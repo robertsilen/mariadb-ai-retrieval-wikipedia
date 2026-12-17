@@ -111,10 +111,29 @@ class AIRetrieval:
         return self.call("GET", self.cp(self.kb()))
 
     def usage(self):
-        """MCU usage. The OpenAPI spec lists GET .../usage, but in December 2026 it answered 404
-        for a document knowledge base, so this returns {} then: read the portal's banner instead."""
-        r = self.request("GET", self.cp(self.kb("/usage")))
-        return r.json() if r.status_code == 200 else {}
+        """AI Retrieval's MCU this calendar month, added up from the organization's running bill:
+        {"organization": 68.9, "knowledge_base": 68.9, "parts": {"base": 59.3, ...}}, where parts
+        are this knowledge base's. The bill is about half an hour behind. (GET .../usage in the
+        OpenAPI spec is only for database knowledge bases, and answers 404 for a document one.)
+        Returns {} if the bill can't be read, so that a missing figure never stops a run."""
+        self.kb()                                # finds the id if .env has none
+        now = time.gmtime()
+        r = self.request("GET", f"{CONTROL_PLANE}/billing/v2/bills",
+                         params={"year": now.tm_year, "month": now.tm_mon})
+        if r.status_code != 200:
+            return {}
+        organization, parts = 0, {}
+        for item in r.json().get("items") or []:
+            for lines in item["line_items"].values():
+                for line in lines:
+                    if line["unit"] != "MCU":    # databases are billed in "MCU Hours"
+                        continue
+                    mcu = line["included_usage"] + line["billable_usage"]
+                    organization += mcu
+                    if item["resource"]["resource_id"] == self.kb_id:
+                        part = line["dimensions"].get("rate_key", "other")
+                        parts[part] = parts.get(part, 0) + mcu
+        return {"organization": organization, "knowledge_base": sum(parts.values()), "parts": parts}
 
     def options(self):
         return self.call("GET", self.cp("/options"))
@@ -167,12 +186,10 @@ class AIRetrieval:
 
 
 def mcu_used(usage):
-    """The organization's MCU used this month, from GET .../usage (None if not reported)."""
-    org = usage.get("organization") or {}
-    for key in ("used", "mcu_used", "consumed"):
-        if key in org:
-            return org[key]
-    return "n/a (the API doesn't report it; see MCU this month on the knowledge base card in the portal)"
+    """The organization's MCU this month, from AIRetrieval.usage(). About half an hour behind."""
+    if not usage:
+        return "n/a (see the Billing page in the portal)"
+    return round(usage["organization"], 2)
 
 
 # =====================================================================================

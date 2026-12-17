@@ -59,8 +59,14 @@ if args.dry_run:
 kb = air.call("POST", air.cp("/knowledge-bases"), json=body)
 print(f"\nCreated {kb['id']}, status {kb.get('status')}. Waiting for Ready ...")
 air.kb_id = kb["id"]
-while (status := air.knowledge_base().get("status")) not in ("ready", "failed", "error"):
+status, started = None, time.time()
+while status not in ("ready", "failed", "error"):
     time.sleep(15)
+    try:
+        status = air.knowledge_base().get("status")
+    except RuntimeError as e:               # right after creating, the API can answer 404 for a moment
+        if "HTTP 404" not in str(e) or time.time() - started > 120:
+            raise
 print(f"Status: {status}")
 
 # Point the scripts at the new knowledge base.

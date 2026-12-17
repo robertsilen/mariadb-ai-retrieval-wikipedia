@@ -168,7 +168,7 @@ python status.py --wait
 
 `status.py --wait` shows how many documents are ready, and estimates the cost from the pages and the text. The pilot came to 977 pages, about 6 MCU. All 5,254 articles came to 9,885 pages and 20,903 chunks, and were ready within 20 minutes.
 
-The API doesn't report MCU. The real figure is **MCU this month** on the knowledge base's card on the AI Retrieval page. This is ours after the whole test:
+It also shows the real MCU figure from your bill, which is about half an hour behind. The same figure is **MCU this month** on the knowledge base's card on the AI Retrieval page. This is ours after the whole test:
 
 ![The Knowledge Bases page with the card for Wikipedia S en (multilingual): Ready, 5,254 documents, 20,903 chunks, 68.75 MCU this month, vector store my-service-8ira. The MCU figure and the Test button are marked.](images/mariadb-cloud-knowledge-bases.png)
 
@@ -381,7 +381,7 @@ Things worth knowing if you build on AI Retrieval, as of December 2026. Also mea
 **While running**
 
 - **The portal's embedding model is English.** Knowledge bases made in the portal get Cohere Embed 3 English. Other models (Cohere Embed 3 Multilingual, Cohere Embed 4, Gemini Embedding 2 in `us-east-1`) can be chosen through the API, and `GET /ai/v1/providers/config?cloud=aws&region=...` lists them. The model can't be changed afterwards, so we made a new knowledge base through the API, on the same vector store.
-- **MCU only in the portal, and late.** The API has no MCU figure: `GET .../usage` (in the OpenAPI spec) answered 404, and `GET .../quotas/usage` has no MCU. The **Monthly free tier** banner still showed 0 MCU right after the pilot. To know the cost in advance, multiply pages and tokens by the rates yourself; for us that came out right.
+- **MCU figures come late, and are in the billing API.** `GET https://api.skysql.com/billing/v2/bills?year=2026&month=12` gives the MCU for each knowledge base, split into parsing, embedding, reranking and answers. It is about half an hour behind, like the portal: the **Monthly free tier** banner still showed 0 MCU right after the pilot. `GET .../usage` is only for database knowledge bases. To know the cost in advance, multiply pages and tokens by the rates yourself; for us that came out right.
 - **The API's counters stay at 0.** The knowledge base's `document_count` and `total_chunks` stayed 0 through the API, while the portal card showed the real numbers. The scripts count from the documents list instead.
 - **A page is about 2,250 bytes of text.** The docs don't say how a Markdown "page" is counted. Many long articles were mostly table padding: 85% of *Nicholas I of Russia* was spaces. So `export_markdown.py` squeezes runs of spaces first, which made the files 22% smaller and parsing cheaper.
 - **The parser name varies.** Every upload asked for Basic parsing, but 2,174 documents report parser `default` and 3,080 report `basic`. All were billed as Basic: at the Layout-aware rate the `default` ones alone would have cost about 170 MCU.
