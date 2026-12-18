@@ -15,11 +15,18 @@ Three searches, each giving the top 50 articles:
 import argparse, getpass, json, os, time
 from array import array
 import mariadb, pyarrow.parquet as pq, requests
-from common import DATA, RESULTS, env, load_questions, median, rank_of, save_json, summarize, table
+from common import (DATA, RESULTS, env, load_only, load_questions, median, rank_of, save_json,
+                    summarize, table)
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--load", action="store_true", help="create the tables and load the data")
+parser.add_argument("--questions", default="questions.tsv",
+                    help="questions-in-english.tsv has the same 33 questions, all in English")
+parser.add_argument("--label", default="baseline", help="name of the results file")
+parser.add_argument("--only", help="file of page ids, one per line: score only these articles "
+                    "(the others are dropped from the top 50, as if they were not loaded)")
 args = parser.parse_args()
+only = load_only(args.only)
 
 DB = dict(host=env("BASELINE_DB_HOST", "127.0.0.1"), port=int(env("BASELINE_DB_PORT", 3310)),
           user=env("BASELINE_DB_USER", "wiki"), password=env("BASELINE_DB_PASSWORD", "wiki"))
@@ -94,7 +101,7 @@ def search(sql, params):
     return ids, (time.perf_counter() - t) * 1000
 
 
-questions = load_questions()
+questions = load_questions(args.questions)
 cur.execute("SELECT page_id, title FROM article_en")
 titles = dict(cur.fetchall())
 runs, per_question = {}, {"vector": [], "fulltext": [], "hybrid": []}
@@ -107,6 +114,7 @@ for q in questions:
                               ("fulltext", FULLTEXT_SQL, (q["question"],) * 2),
                               ("hybrid", HYBRID_SQL, (vec, q["question"], q["question"]))):
         ids, ms = search(sql, params)
+        ids = [i for i in ids if only is None or i in only]
         per_question[name].append({"id": int(q["id"]), "lang": q["lang"], "ms": round(ms, 1),
                                    "rank": rank_of(int(q["expected_page_id"]), ids),
                                    "top3": [titles.get(i) for i in ids[:3]]})
@@ -117,11 +125,14 @@ for name, rows in per_question.items():
     runs[labels[name]]["median_ms"] = median([r["ms"] for r in rows])
 cur.execute("SELECT VERSION()")
 version = cur.fetchone()[0].split("-")[0]
-save_json("baseline.json", {"mariadb": version, "ef_search": EF_SEARCH, "summary": runs,
+save_json(f"{args.label}.json", {"mariadb": version, "ef_search": EF_SEARCH,
+                            "questions_file": args.questions,
+                            "only": f"{args.only} ({len(only)} articles)" if only else None,
+                            "summary": runs,
                             "median_embed_ms": round(median(embed_ms)), "questions": per_question})
 
 print(table(runs))
-lines = [f"# Baseline: MariaDB {version} on the same {len(titles):,} English articles", "",
+lines = [f"# Baseline: MariaDB {version} on the same {len(only or titles):,} English articles", "",
          "One bge-m3 vector per article (from dataset S), vector index M=16, ef_search 80; FULLTEXT on "
          "title and text; hybrid = reciprocal rank fusion of the two top-50 lists in SQL.", "",
          table(runs), "",
@@ -132,6 +143,5 @@ for q, r in zip(questions, per_question["vector"]):
     if not r["rank"] or r["rank"] > 5:
         lines.append(f"- [{q['lang']}] {q['question']} → expected *{q['expected_title']}*, "
                      f"rank {r['rank'] or '>50'}; top: {', '.join(map(str, r['top3']))}")
-os.makedirs(RESULTS, exist_ok=True)
-open(os.path.join(RESULTS, "baseline.md"), "w").write("\n".join(lines) + "\n")
-print("\nWrote results/baseline.md and results/baseline.json")
+open(os.path.join(RESULTS, f"{args.label}.md"), "w").write("\n".join(lines) + "\n")
+print(f"\nWrote results/{args.label}.md and .json")

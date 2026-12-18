@@ -1,0 +1,34 @@
+id	lang	question	expected_title	expected_page_id	wikidata_id
+1	en	When did Finland declare its independence?	Finnish Declaration of Independence	588577	Q1994771
+2	en	Which war did Finland fight against the Soviet Union in the winter of 1939–1940?	Winter War	33924	Q134949
+3	en	The 1918 war between the Reds and the Whites in Finland	Finnish Civil War	11772	Q211855
+4	en	Which peace treaty ended the Winter War?	Moscow Peace Treaty	288706	Q695285
+5	en	Defensive line on the Karelian Isthmus named after the commander-in-chief	Mannerheim Line	384389	Q155093
+6	en	Finland as an autonomous part of the Russian Empire	Grand Duchy of Finland	637543	Q62633
+7	en	The Russian occupation of Finland during the Great Northern War	Great Wrath	1884563	Q2578587
+8	en	Peasant uprising in Ostrobothnia in the 1590s	Cudgel War	864603	Q974160
+9	sv	The war between Finland and the Soviet Union 1941–1944	Continuation War	7712	Q122100
+10	sv	The war against the German troops in Lapland 1944–1945	Lapland War	23371965	Q154940
+11	sv	The peace treaty between Finland and Soviet Russia in Tartu in 1920	Treaty of Tartu (Finland–Russia)	7987533	Q620854
+12	sv	The dispute over the status of Åland in the League of Nations	Åland Islands dispute	706371	Q2599869
+13	sv	The agreement on friendship, cooperation and mutual assistance with the Soviet Union	Finno-Soviet Treaty of 1948	613541	Q1417787
+14	sv	The war in which Sweden lost Finland to Russia 1808–1809	Finnish War	246174	Q736268
+15	sv	The Finnish cavalry in the Thirty Years' War	Hakkapeliitta	1245091	Q1340672
+16	sv	The great fire in Turku in 1827	Great Fire of Turku	8312231	Q2989671
+17	sv	The area near Helsinki that was leased to the Soviet Union after the war	Porkkala Naval Base	49098160	Q2618206
+18	fi	What did Finlandization mean during the Cold War?	Finlandization	11732	Q823175
+19	fi	Finland's economic crisis in the early 1990s	Early 1990s depression in Finland	26208475	Q4118044
+20	fi	The people evacuated from Karelia after the wars	Evacuation of Finnish Karelia	7624539	Q2010630
+21	fi	The periods of Russification in the late 19th century and early 20th century	Russification of Finland	623236	Q2328052
+22	fi	The Finnish volunteers trained in Germany during the First World War	Jäger Movement	254356	Q701803
+23	fi	The armed rebellion attempt by right-wing radicals in 1932	Mäntsälä rebellion	353087	Q2441292
+24	fi	The Emperor's proclamation in 1899 that restricted Finland's autonomy	February Manifesto	69800441	Q1399398
+25	fi	The peace between Sweden and Novgorod in 1323	Treaty of Nöteborg	523615	Q853685
+26	fi	The conspiracy of officers during Gustav III's war against Russia	Anjala League	1567879	Q551350
+27	fi	The agreement between Finland and Germany in the summer of 1944	Ryti–Ribbentrop Agreement	1079538	Q476914
+28	fi	The peace treaty after the Second World War in which Finland lost territory	Paris Peace Treaties, 1947	243885	Q322943
+29	en	Who was the president of Finland from 1956 to 1982?	Urho Kekkonen	32048	Q179858
+30	en	Who led the Senate that declared Finland independent in 1917?	Pehr Evind Svinhufvud	164620	Q209439
+31	sv	Who was the first president of Finland?	Kaarlo Juho Ståhlberg	164619	Q214029
+32	fi	Who led the Finnish army in the Winter War and the Continuation War?	Carl Gustaf Emil Mannerheim	164614	Q152306
+33	fi	The post-war president who created a new line in relations with the Soviet Union	Juho Kusti Paasikivi	164616	Q202171

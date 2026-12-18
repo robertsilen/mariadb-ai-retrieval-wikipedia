@@ -195,9 +195,16 @@ def mcu_used(usage):
 # =====================================================================================
 # Test questions and scoring (shared by evaluate.py and baseline.py)
 # =====================================================================================
-def load_questions():
-    with open(os.path.join(HERE, "questions.tsv"), encoding="utf-8") as f:
+def load_questions(name="questions.tsv"):
+    with open(os.path.join(HERE, name), encoding="utf-8") as f:
         return list(csv.DictReader(f, delimiter="\t"))
+
+
+def load_only(path):
+    """--only: the page ids in a file, one per line. Without a file: None, meaning all articles."""
+    if not path:
+        return None
+    return {int(line) for line in open(path) if line.strip()}
 
 
 def page_id_from_filename(name):
@@ -258,8 +265,9 @@ def table(name_to_summary):
 
 
 def save_json(name, obj):
-    os.makedirs(RESULTS, exist_ok=True)
-    with open(os.path.join(RESULTS, name), "w", encoding="utf-8") as f:
+    path = os.path.join(RESULTS, name)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, indent=1)
 
 
