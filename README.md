@@ -6,10 +6,10 @@ This is a test of it with 5,254 Wikipedia articles about the history of Finland.
 
 ## The short answer
 
-- **In English it works well, and takes little effort.** It found the right article in the top 5 for 29 of 33 questions. A simple search with MariaDB Vector, which we didn't try to optimize, found 26 or 27.
+- **In English it works well, and takes little effort.** It found the right article in the top 5 for 29 of 33 questions. A simple search with MariaDB Vector, which we ran locally and didn't try to optimize, found 26 or 27.
 - **The answers show their sources.** 8 of 10 written answers were right. For the other two it said it couldn't find the answer, and didn't make one up.
-- **Other languages work less well.** With questions in Finnish or Swedish it found 15 of 23 at best, against 19 with MariaDB Vector.
-- **The parser decides the price.** Loading the articles cost about $8 with the Basic parser and $74 with the default one, Layout-aware. For our English questions, both did equally well with the default search.
+- **It is best used in English.** MariaDB's [docs](https://mariadb.com/docs/mariadb-cloud/cloud-ai/ai-retrieval) currently say that documents must be in English, and we recommend asking in English too. With questions in Finnish or Swedish it found 15 of 23 at best, against 19 with MariaDB Vector.
+- **The parser decides the price.** Loading all 5,254 articles cost about $8 with the Basic parser. With the default one, Layout-aware, 5,226 of them cost about $74. For our English questions, both did equally well with the default search.
 
 **Worth trying if** your documents and questions are in English, and you don't want to build the parsing, chunking, search and answers yourself. **Build it yourself with MariaDB Vector if** you need other languages, want open source that runs anywhere, or already have clean text.
 
@@ -167,7 +167,10 @@ AI Retrieval counts in MCU (MariaDB Compute Units), at $0.125 each when we teste
 | | Basic parser | Layout-aware parser (default) |
 |---|---|---|
 | Parsing 1,000 pages | 6 MCU | 48 MCU |
-| Loading our articles, all in all | 67 MCU, about $8 | 589 MCU, about $74 |
+| Articles loaded | 5,254 | 5,226 |
+| Loading them, all in all | 67 MCU, about $8 | 589 MCU, about $74 |
+
+With Layout-aware we left out the 28 articles that would have cost the most, to stay within our limit. None of them answers a test question.
 
 - **Asking is cheap.** Searching is free, reranking costs 6 MCU per 1,000 questions, and a written answer cost us about 0.2 MCU, or 2 cents.
 - **Tables can surprise you with Layout-aware.** One article with a wide family tree counted as 610 pages instead of 17. Try a few files first.
@@ -234,7 +237,7 @@ python status.py --wait
 
 This uses **Basic** parsing, the cheapest. All the articles were ready within 20 minutes, and cost 67 MCU. `status.py` shows how far it is and what it costs. The bill is about half an hour behind.
 
-To try **Layout-aware** parsing, use a new knowledge base. It costs about 9 times as much, more than the free tier covers:
+To try **Layout-aware** parsing, use a new knowledge base. All 5,254 articles would cost about 670 MCU, much more than the free tier covers:
 
 ```bash
 python create_kb.py --name "Wikipedia S en (layout-aware)"
