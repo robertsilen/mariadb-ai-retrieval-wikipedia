@@ -2,7 +2,7 @@
 
 **[MariaDB Cloud AI Retrieval](https://mariadb.com/resources/blog/mariadb-cloud-ai-retrieval-managed-rag-over-documents-and-databases/)** lets you upload documents and ask questions about them in plain language. You get back the passages that answer the question, or a written answer with sources. It is a managed service in MariaDB Cloud, in Public Preview (December 2026).
 
-This is an independent test of it with 5,254 Wikipedia articles about the history of Finland. It explains how the service works, compares it with a search built by hand with the open source [MariaDB Vector](https://mariadb.com/docs/server/reference/sql-structure/vectors/vector-overview), and shows every step, so you can repeat the test. The dataset was originally prepared for Europe's largest hackathon, Junction 2026, which took place in Espoo, Finland.
+This is a test of it with 5,254 Wikipedia articles about the history of Finland. It explains how the service works, compares it with a search built by hand with the open source [MariaDB Vector](https://mariadb.com/docs/server/reference/sql-structure/vectors/vector-overview), and shows every step, so you can repeat the test. The dataset was originally prepared for Europe's largest hackathon, Junction 2026, which took place in Espoo, Finland.
 
 ## The short answer
 
